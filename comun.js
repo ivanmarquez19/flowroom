@@ -1,7 +1,7 @@
 (function(){
 var C=window.FR_CFG||{};
 function rellenar(){
-  [].forEach.call(document.querySelectorAll('[data-cfg]'),function(e){var k=e.getAttribute('data-cfg');if(C[k])e.textContent=C[k];});
+  [].forEach.call(document.querySelectorAll('[data-cfg]'),function(e){var k=e.getAttribute('data-cfg');if(C[k]){e.textContent=C[k];}else if(k==='nif'||k==='direccion'){var li=e.closest('li');if(li)li.remove();else e.remove();}});
   [].forEach.call(document.querySelectorAll('[data-cfg-mail]'),function(e){if(C.email){e.textContent=C.email;e.setAttribute('href','mailto:'+C.email);}});
 }
 /* ---- enlaces del pie ---- */
