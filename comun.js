@@ -34,6 +34,15 @@ function banner(forzar){
   b.querySelector('#fr-ok').onclick=function(){guardar({ads:true,t:Date.now()});b.remove();anuncios();};
   b.querySelector('#fr-no').onclick=function(){guardar({ads:false,t:Date.now()});b.remove();};
 }
-function ini(){rellenar();pie();if(!leer())banner(false);else anuncios();}
+/* ---- estadísticas de visitas (GoatCounter, sin cookies) ---- */
+function estadisticas(){
+  if(window.__frGc||location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname))return;
+  window.__frGc=true;
+  var s=document.createElement('script');s.async=true;
+  s.setAttribute('data-goatcounter','https://flowroom.goatcounter.com/count');
+  s.src='https://gc.zgo.at/count.js';
+  document.head.appendChild(s);
+}
+function ini(){estadisticas();rellenar();pie();if(!leer())banner(false);else anuncios();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
