@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://TUDOMINIO.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlowRoom: juegos diarios de música urbana">
+<meta property="og:description" content="Adivina el artista, las canciones de un álbum, las colaboraciones y más. Un reto nuevo cada día.">
+<meta property="og:image" content="https://TUDOMINIO.com/og.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151029">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238f5bff'/%3E%3Cg fill='%23fff'%3E%3Crect x='11' y='28' width='6' height='16' rx='3'/%3E%3Crect x='21' y='18' width='6' height='34' rx='3'/%3E%3Crect x='31' y='10' width='6' height='44' rx='3'/%3E%3Crect x='41' y='22' width='6' height='26' rx='3'/%3E%3Crect x='51' y='30' width='4' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<title>FlowRoom: juegos diarios de música urbana y rap en español</title>
+<meta name="description" content="FlowRoom: juegos gratis y diarios de música urbana, rap y pop en español. Adivina el artista, las canciones de un álbum, las colaboraciones y más. Un reto nuevo cada día.">
+<link rel="stylesheet" href="fuentes.css">
+<style>
+:root{--bg:#151029;--ink:#f2eeff;--blue:#b388ff;--ok:#2fbf71;--mid:#f2b134;--no:#4a4466;--line:#3a3162;--card:#211a3d;--cardink:#f2eeff;--muted:#b8afd9;--key:#2c2450;--dim:#8077b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:34rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+h1{font:900 clamp(2rem,9vw,3rem)/1 Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--blue)}
+.sub{margin:.4rem 0 1rem;color:var(--muted)}
+nav{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1rem}
+nav button{flex:none;font:700 .85rem Inter,system-ui,sans-serif;padding:.45rem .75rem;border:2px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);white-space:nowrap}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav button:disabled{border-color:var(--line);color:var(--dim)}
+h2{font:900 1.3rem Inter,system-ui,sans-serif;margin:0 0 .3rem}
+.how{margin:0 0 1rem;color:var(--muted)}
+#board{display:grid;gap:.3rem;justify-content:center;margin:1rem 0}
+.row{display:flex;gap:.3rem;justify-content:center}
+.c{--s:min(2.8rem,calc((min(100vw,34rem) - 2.6rem)/var(--n) - .3rem));width:var(--s);height:var(--s);display:grid;place-items:center;border:2px solid var(--ink);border-radius:4px;font:900 calc(var(--s)*.55) Inter,system-ui,sans-serif;background:var(--card)}
+.c.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.c.mid{background:var(--mid);border-color:var(--mid);color:var(--ink)}
+.c.no{background:var(--no);border-color:var(--no);color:#fff}
+#st{min-height:1.6rem;text-align:center;font-weight:700;margin:0}
+#kb{display:grid;gap:.35rem;margin-top:.8rem}
+.kr{display:flex;gap:.25rem;justify-content:center}
+.k{flex:1 1 0;max-width:2.4rem;min-width:0;padding:.7rem 0;font:700 .9rem Inter,system-ui,sans-serif;border:0;border-radius:4px;background:var(--key);color:var(--ink);cursor:pointer}
+.k.w{max-width:4.2rem;flex:1.6 1 0;font-size:.75rem}
+.k.ok{background:var(--ok);color:#fff}.k.mid{background:var(--mid)}.k.no{background:var(--no);color:#fff}
+.acc{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.acc button{font:700 .95rem Inter,system-ui,sans-serif;padding:.65rem 1rem;border:2px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.acc button.sec{background:transparent;color:var(--ink)}
+pre{background:var(--card);border:2px dashed var(--line);padding:.7rem;white-space:pre-wrap;margin:.8rem 0 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ad{margin:1.5rem 0;min-height:90px}.ad:empty{display:none}
+footer{margin-top:2rem;font-size:.85rem;color:var(--dim)}
+
+.panel[hidden]{display:none}
+.info{margin:.2rem 0 .8rem;font-weight:700}
+.slots{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.3rem}
+.slots li{display:flex;gap:.6rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:4px;background:var(--card);min-height:2.2rem;align-items:center}
+.slots li b{flex:none;min-width:1.8rem;font-family:Inter,system-ui,sans-serif;font-weight:900}
+.slots li.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.slots li.miss{background:var(--no);border-color:var(--no);color:#fff}
+.slots li .pt{letter-spacing:.12em;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ent{display:flex;gap:.4rem;margin-top:.8rem}
+.ent input{flex:1;min-width:0;font:500 1rem Inter,system-ui,sans-serif;padding:.65rem;border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink)}
+.ent button{font:700 .95rem Inter,system-ui,sans-serif;padding:.65rem 1rem;border:2px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip{padding:.35rem .7rem;border:2px solid var(--ink);border-radius:99px;background:var(--card);font-weight:700}
+.hint{margin:.3rem 0;color:var(--muted)}
+.fails{margin:.6rem 0;padding:0;list-style:none;color:#ff8da1;font-weight:700}
+.dis{margin:.6rem 0;color:var(--muted)}
+.arts{display:grid;gap:.4rem;margin:.6rem 0}
+.art{display:flex;align-items:center;gap:.7rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:8px;background:var(--card)}
+.av{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:900 1.1rem Inter,system-ui,sans-serif}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.duel{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border:2px solid var(--ink);border-radius:8px;background:var(--card)}
+.duel .dt{flex:1;min-width:0}.duel .dt span{color:var(--muted)}
+.pop{flex:none;text-align:center;font:900 2.2rem/1 Inter,system-ui,sans-serif}
+.pop small{display:block;font:500 .7rem Inter,system-ui,sans-serif;color:var(--muted)}
+.vs{text-align:center;margin:.5rem 0;font-weight:700}
+#creditos{margin-top:1.2rem;font-size:.85rem;color:var(--muted)}#creditos ul{padding-left:1.1rem;margin:.4rem 0}#creditos a{color:inherit}
+body{background:var(--bg)}.c,.slots li,.art,.duel,.chip,.ent input,pre{color:var(--cardink)}.c.mid,.k.mid{color:#111!important}.c.ok,.c.no,.k.ok,.k.no{color:#fff!important}.slots li.ok,.slots li.miss{color:#fff!important}
+body{background:radial-gradient(60rem 30rem at 10% -10%,#3a1d7a55,transparent 60%),radial-gradient(50rem 30rem at 110% 0%,#ff4fa022,transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+.top{display:flex;align-items:center;gap:.9rem;margin:.2rem 0 1.1rem}
+.logo{flex:none;width:3.6rem;height:3.6rem;border-radius:16px;box-shadow:0 8px 28px #8f5bff66;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
+h1{font-size:clamp(2.1rem,10vw,3.1rem)}
+h1 span{background:linear-gradient(90deg,#b388ff,#ff6fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sub{margin:.25rem 0 0;font-size:.92rem;line-height:1.3}
+nav{scrollbar-width:none;padding:.1rem 0 .6rem}nav::-webkit-scrollbar{display:none}
+nav button{border:1.5px solid var(--line);background:var(--card);transition:transform .15s,background .2s;cursor:pointer}
+nav button:hover{transform:translateY(-2px)}
+nav button i{font-style:normal;margin-right:.15rem}
+nav button[aria-current=true]{background:linear-gradient(90deg,#8f5bff,#ff4fa0);border-color:transparent;color:#fff;box-shadow:0 6px 18px #8f5bff55}
+.panel{background:#ffffff08;border:1px solid var(--line);border-radius:20px;padding:1.1rem 1rem 1.2rem;box-shadow:0 10px 40px #0006;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:1.45rem}
+.c,.k,.slots li,.art,.duel,.chip,.ent input,pre{border-radius:10px}
+.c{border-color:var(--line)}
+.c.ok,.c.mid,.c.no{animation:flip .45s ease both}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.slots li,.art,.duel,.chip,.ent input{border:1.5px solid var(--line)}
+.slots li.ok{box-shadow:0 0 16px #2fbf7155}
+.acc button,.ent button{background:linear-gradient(90deg,#8f5bff,#ff4fa0);color:#fff;border:0;border-radius:12px;transition:transform .15s,filter .15s}
+.acc button:hover,.ent button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.acc button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ent input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #b388ff44}
+.duel{transition:transform .15s,border-color .2s}.duel:hover{border-color:var(--blue)}
+.av{box-shadow:0 0 0 2px var(--blue)}
+.pop{background:linear-gradient(90deg,#b388ff,#ff6fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{border-top:1px solid var(--line);padding-top:1rem}
+
+.gcs{display:grid;gap:.7rem;margin-top:.8rem}
+.gc{display:flex;align-items:center;gap:.9rem;text-align:left;width:100%;padding:.9rem 1rem;border:1.5px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#2a2150,#1c1636);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.gc:hover,.gc:focus-visible{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 10px 30px #8f5bff44}
+.gi{flex:none;width:3.2rem;height:3.2rem;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,#8f5bff,#ff4fa0)}
+.gt{flex:1;min-width:0}.gt b{display:block;font:900 1.08rem Inter,system-ui,sans-serif}.gt small{display:block;color:var(--muted);font-size:.85rem;line-height:1.25;margin-top:.15rem}
+.gs{flex:none;font-weight:800;font-size:.8rem;text-align:right;color:var(--muted)}
+.gs.w{color:#5ee59a}.gs.l{color:#ff8da1}.gs b{display:block;font-size:1rem;color:var(--mid)}
+.hh{font-size:1.6rem}
+.back{background:none;border:0;color:var(--muted);font:700 .9rem Inter,system-ui,sans-serif;padding:.2rem 0 .7rem;cursor:pointer}.back:hover{color:var(--ink)}
+#home{animation:in .35s ease both}
+#fin{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:#0b0718d9;backdrop-filter:blur(4px)}
+#fin[hidden]{display:none}
+#fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#fx i{position:absolute;top:-8%;font-style:normal;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(var(--r))}}
+.fbox{position:relative;width:min(24rem,100%);text-align:center;padding:1.6rem 1.2rem 1.3rem;border-radius:24px;border:1.5px solid var(--line);background:linear-gradient(160deg,#2a2150,#171230);box-shadow:0 20px 60px #000a;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.fem{font-size:4rem;line-height:1}
+#fint{font:900 1.7rem/1.1 Inter,system-ui,sans-serif;margin:.5rem 0 .3rem}
+.fbox.win #fint{background:linear-gradient(90deg,#b388ff,#ff6fb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#fmsg{margin:.2rem 0 .8rem;color:var(--muted)}
+.streak{display:inline-block;margin:.2rem 0 1rem;padding:.55rem 1.1rem;border-radius:99px;background:#f2b13422;border:1.5px solid var(--mid);color:var(--mid);font:900 1.15rem Inter,system-ui,sans-serif}
+.streak.off{background:#ff8da122;border-color:#ff8da1;color:#ff8da1;font-size:.95rem}
+.fbtn{display:grid;gap:.5rem}
+.fbtn button{font:700 1rem Inter,system-ui,sans-serif;padding:.8rem 1rem;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(90deg,#8f5bff,#ff4fa0);color:#fff}
+.fbtn button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media (prefers-reduced-motion:reduce){#fx{display:none}}
+
+.sp{flex:none;width:calc(min(2.8rem,(min(100vw,34rem) - 2.6rem)/var(--n) - .3rem)*.6)}
+.ptop{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.ptop .back{padding:.2rem 0 .3rem}
+.modo{flex:1;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);text-align:center}
+.modo.libre{color:var(--blue)}
+.otro{font:700 .8rem Inter,system-ui,sans-serif;padding:.4rem .7rem;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.otro:hover{border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top" data-back style="cursor:pointer"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5bff"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="11" y="28" width="6" height="16" rx="3"/><rect x="21" y="18" width="6" height="34" rx="3"/><rect x="31" y="10" width="6" height="44" rx="3"/><rect x="41" y="22" width="6" height="26" rx="3"/><rect x="51" y="30" width="4" height="12" rx="2"/></g></svg><div><h1>Flow<span>Room</span></h1><p class="sub">Juegos diarios de música urbana, rap y pop en español</p></div></header>
+
+<section id="home"><h2 class="hh">Elige un juego</h2><p class="how">Un reto nuevo cada día. Gana varios días seguidos para subir tu racha 🔥</p><div class="gcs"><button class="gc" data-g="g1"><span class="gi">🔤</span><span class="gt"><b>Artista del día</b><small>Adivina el nombre del artista letra a letra</small></span><span class="gs" id="gs-g1"></span></button><button class="gc" data-g="g2"><span class="gi">💿</span><span class="gt"><b>Álbum por posición</b><small>Coloca las canciones en su número de pista</small></span><span class="gs" id="gs-g2"></span></button><button class="gc" data-g="g3"><span class="gi">🤝</span><span class="gt"><b>Álbum por colaboraciones</b><small>Descubre el álbum por sus artistas invitados</small></span><span class="gs" id="gs-g3"></span></button><button class="gc" data-g="g4"><span class="gi">📈</span><span class="gt"><b>Más o menos popular</b><small>¿Cuál de las dos canciones suena más?</small></span><span class="gs" id="gs-g4"></span></button><button class="gc" data-g="g5"><span class="gi">🔟</span><span class="gt"><b>Top 10 del artista</b><small>Adivina sus 10 canciones más escuchadas</small></span><span class="gs" id="gs-g5"></span></button></div></section>
+
+
+<section class="panel" id="g1" hidden><div class="ptop"><button class="back" data-back>← Menú</button><span class="modo"></span><button class="otro" data-otro>🔀 Jugar otro</button></div>
+<h2>Artista del día</h2>
+<p class="how">Adivina el nombre del artista. Verde: la letra está en su sitio. Amarillo: está, pero en otro sitio. Gris: no está. Cuenta solo las letras, sin espacios ni puntos.</p>
+<div id="board" aria-live="polite"></div>
+<p id="st"></p>
+<div id="kb"></div>
+<div class="acc" id="acc"></div>
+<pre id="out" hidden></pre>
+</section>
+
+<section class="panel" id="g2" hidden><div class="ptop"><button class="back" data-back>← Menú</button><span class="modo"></span><button class="otro" data-otro>🔀 Jugar otro</button></div>
+<h2>Álbum por posición</h2>
+<p class="how">Te damos un álbum. Escribe sus canciones: cada acierto ocupa su sitio en la lista. No hace falta ir en orden ni poner lo que va entre paréntesis.</p>
+<div id="g2body"></div>
+</section>
+
+<section class="panel" id="g3" hidden><div class="ptop"><button class="back" data-back>← Menú</button><span class="modo"></span><button class="otro" data-otro>🔀 Jugar otro</button></div>
+<h2>Álbum por colaboraciones</h2>
+<p class="how">Adivina el álbum. Empiezas sin pistas: cada fallo revela uno de sus artistas invitados, con su foto.</p>
+<div id="g3body"></div>
+</section>
+
+<section class="panel" id="g4" hidden><div class="ptop"><button class="back" data-back>← Menú</button></div>
+<h2>Más o menos popular</h2>
+<p class="how">Te enseñamos una canción con sus reproducciones en Spotify. Adivina si la siguiente tiene más o menos reproducciones. Un fallo y se acaba la racha.</p>
+<div id="g4body"></div>
+</section>
+
+<section class="panel" id="g5" hidden><div class="ptop"><button class="back" data-back>← Menú</button><span class="modo"></span><button class="otro" data-otro>🔀 Jugar otro</button></div>
+<h2>Top 10 del artista</h2>
+<p class="how">Escribe las 10 canciones más populares del artista. Cada acierto ocupa su puesto, de la 1 a la 10.</p>
+<div id="g5body"></div>
+</section>
+
+<aside class="ad" aria-label="Publicidad"><!-- Aquí irá el bloque de anuncios de AdSense --></aside>
+<details id="creditos" hidden><summary>Créditos de las fotos</summary><ul id="credl"></ul></details>
+<footer>Juego de fans, sin relación con Spotify ni con ningún artista. Los nombres se usan solo para identificar a los artistas. Las cifras de reproducciones son aproximadas y proceden de datos públicos (kworb.net). Las fotos son de Wikimedia Commons con licencia libre. Tu progreso se guarda solo en tu navegador.</footer>
+</main>
+<div id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="fint"><div id="fx" aria-hidden="true"></div><div class="fbox"><div class="fem" id="fem"></div><h3 id="fint"></h3><p id="fmsg"></p><div class="frac" id="frac"></div><div class="fbtn"><button id="fotro">🔀 Jugar otro</button><button class="sec" id="fmenu">Volver al menú</button><button class="sec" id="fver">Ver el tablero</button></div></div></div>
+
+<script>
+window.FR=(function(){
+var $=function(s){return document.querySelector(s)};
+function dia(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,9))/864e5);}
+function leer(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var NOM={g1:'Artista del día',g2:'Álbum por posición',g3:'Álbum por colaboraciones',g4:'Más o menos popular',g5:'Top 10 del artista'};
+function rec(g){return leer('fr-r-'+g)||{last:-99,n:0,best:0,res:''};}
+function menu(){
+  Object.keys(NOM).forEach(function(g){
+    var el=$('#gs-'+g);if(!el)return;var r=rec(g),h='';
+    if(g==='g4'){var m=+(leer('pu-g4-mejor')||0);h=m?'<b>🏆 '+m+'</b>mejor racha':'';el.className='gs';}
+    else{
+      var hoy=r.last===dia(),n=(hoy||r.last===dia()-1)?r.n:0;
+      if(n>0)h='<b>🔥 '+n+'</b>';
+      if(hoy){h+=r.res==='w'?'Hoy ✅':'Hoy ❌';}else h+='Nuevo hoy';
+      el.className='gs '+(hoy?r.res:'');
+    }
+    el.innerHTML=h;
+  });
+}
+function mostrar(g){
+  [].forEach.call(document.querySelectorAll('.panel'),function(p){p.hidden=p.id!==g;});
+  $('#home').hidden=!!g;if(!g){menu();}
+  $('#fin').hidden=true;window.scrollTo(0,0);
+}
+var REG={},EN={};
+function modo(g,d){var el=$('#'+g+' .modo');if(!el)return;el.textContent=d?'📅 Reto del día':'🔀 Partida libre';el.className='modo'+(d?'':' libre');}
+function arrancar(g,daily){var r=REG[g];if(!r)return;EN[g]=daily;(daily?r.daily:r.free)();modo(g,daily);}
+function ir(g,hist){
+  mostrar(g);
+  if(g&&REG[g]&&g!=='g4'){arrancar(g,true);}
+  if(hist){try{history.pushState({g:g},'',g?'#'+g:location.pathname+location.search);}catch(e){}}
+}
+function lluvia(win){
+  var fx=$('#fx');fx.innerHTML='';
+  var set=win?['🎉','✨','🎊','⭐','💜','🩷','🎵']:['👎','👎','😵','💔'];
+  var col=['#b388ff','#ff6fb0','#f2b134','#2fbf71','#fff'];
+  for(var i=0;i<(win?70:22);i++){
+    var e=document.createElement('i');
+    if(win&&i%3){e.style.cssText='width:.6rem;height:1rem;border-radius:2px;background:'+col[i%5];}
+    else{e.textContent=set[i%set.length];e.style.fontSize=(1.2+Math.random()*1.4)+'rem';}
+    e.style.left=(Math.random()*100)+'%';
+    e.style.animationDuration=(win?2.2:3.5)+Math.random()*2+'s';
+    e.style.animationDelay=Math.random()*(win?.8:1.6)+'s';
+    e.style.setProperty('--r',(Math.random()*720-360)+'deg');
+    fx.appendChild(e);
+  }
+}
+var ACT='';
+function fin(g,win,daily,txt){ACT=g;
+  var r=rec(g),d=dia(),antes=r.last===d-1||r.last===d?r.n:0,racha=0,perdida=0;
+  if(daily&&g!=='g4'&&r.last!==d){
+    if(win){r.n=(r.last===d-1?r.n:0)+1;}else{perdida=antes;r.n=0;}
+    r.last=d;r.res=win?'w':'l';r.best=Math.max(r.best||0,r.n);guardar('fr-r-'+g,r);racha=r.n;
+  }else if(daily&&r.last===d){racha=r.n;}
+  var box=$('#fin .fbox');box.className='fbox '+(win?'win':'lose');
+  $('#fem').textContent=win?'🏆':'👎';
+  $('#fint').textContent=win?'¡Lo has clavado!':'Has perdido';
+  $('#fmsg').textContent=txt||'';
+  var ra='';
+  if(g==='g4'){var m=+(leer('pu-g4-mejor')||0);ra='<span class="streak">🏆 Mejor racha: '+m+'</span>';}
+  else if(daily){
+    if(win)ra='<span class="streak">🔥 Racha: '+racha+(racha===1?' día':' días')+'</span>';
+    else if(perdida>1)ra='<span class="streak off">Has perdido tu racha de '+perdida+' días</span>';
+    else ra='<span class="streak off">Mañana puedes empezar una racha nueva</span>';
+  }else ra='<span class="streak off">Partida libre: no cuenta para la racha</span>';
+  $('#frac').innerHTML=ra;
+  lluvia(win);$('#fin').hidden=false;
+  setTimeout(function(){try{$('#fmenu').focus();}catch(e){}},50);
+}
+document.addEventListener('click',function(e){
+  var o=e.target.closest&&e.target.closest('[data-otro]');if(o){var pg=o.closest('.panel').id;arrancar(pg,false);return;}
+  var t=e.target.closest&&e.target.closest('[data-g],[data-back]');if(!t)return;
+  if(t.hasAttribute('data-back'))ir('',true);else ir(t.getAttribute('data-g'),true);
+});
+document.addEventListener('DOMContentLoaded',function(){
+  $('#fmenu').onclick=function(){ir('',true)};$('#fotro').onclick=function(){$('#fin').hidden=true;if(ACT&&ACT!=='g4')arrancar(ACT,false);else if(ACT==='g4'&&REG.g4)REG.g4.free();};
+  $('#fver').onclick=function(){$('#fin').hidden=true};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#fin').hidden=true;});
+  window.addEventListener('popstate',function(){var g=(location.hash||'').slice(1);mostrar(/^g[1-5]$/.test(g)?g:'');});
+  var g0=(location.hash||'').slice(1);mostrar(/^g[1-5]$/.test(g0)?g0:'');
+});
+return{fin:fin,menu:menu,reg:function(g,o){REG[g]=o;},arrancar:arrancar};
+})();
+</script>
+<script>
+(function(){
+var ARTISTAS=["Bad Bunny","Rels B","Eladio Carrion","Feid","Myke Towers","Mora","Quevedo","Sticky M.A.","JC Reyes","Alvaro Diaz","SAIKO","Cruzzi","Delaossa","JHAYCO","DELLAFUENTE","Rauw Alejandro","C. Tangana","Natos y Waor","Beny Jr","Anuel AA","FERNANDOCOSTA","Travis Scott","Drake","Hoke","Tainy","Soge Culebra","Duki","Ayax y Prok","Bryant Myers","Lucho RK","Arce","Al Safir","J Balvin","Kidd Keo","Denom","Arcángel","Extremoduro","Sech","Bizarrap","Ozuna","Trueno","Morad","Nikone","Paulo Londra","Kanye West","Alex Rose","Brytiago","Cano","Yandel","Dei V","Canserbero","Yung Beef","Jon Z","Nio Garcia","Rvfv","Daddy Yankee","Rvssian","Magus","Plan B","Camin","XXXTENTACION","Melendi"];
+var L=ARTISTAS.length,MAX=6,keys=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+var $=function(s){return document.querySelector(s)};
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'')}
+var secret,sec,N,rows,cur,daily,dayKey,dayNum;
+function evalu(g){
+  var r=[],cnt={},i;
+  for(i=0;i<N;i++){if(g[i]!==sec[i])cnt[sec[i]]=(cnt[sec[i]]||0)+1;}
+  for(i=0;i<N;i++){
+    if(g[i]===sec[i])r[i]='ok';
+    else if(cnt[g[i]]>0){r[i]='mid';cnt[g[i]]--;}
+    else r[i]='no';
+  }
+  return r;
+}
+function start(isDaily){
+  var idx;daily=isDaily;rows=[];cur='';
+  if(isDaily){
+    var d=new Date();
+    var day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,9))/864e5);
+    dayNum=day+1;dayKey='pu-wordle-'+day;idx=((day*7919)%L+L)%L;
+  }else{idx=Math.floor(Math.random()*L);}
+  secret=ARTISTAS[idx];sec=norm(secret);N=sec.length;
+  if(isDaily){try{var s=JSON.parse(localStorage.getItem(dayKey));if(s&&Array.isArray(s.r))rows=s.r;}catch(e){}}
+  $('#out').hidden=true;
+  draw();
+}
+function save(){if(daily){try{localStorage.setItem(dayKey,JSON.stringify({r:rows}));}catch(e){}}}
+function over(){return rows.indexOf(sec)>-1||rows.length>=MAX}
+function draw(){
+  var b=$('#board'),html='',i,j,st={};
+  var gr=secret.split(/\s+/).map(function(w){return norm(w).length}).filter(Boolean);if(!gr.length)gr=[N];
+  b.style.setProperty('--n',N+(gr.length-1)*.6);
+  for(i=0;i<MAX;i++){
+    var g=i<rows.length?rows[i]:(i===rows.length?cur:''),ev=i<rows.length?evalu(g):null;
+    html+='<div class="row">';
+    var gi=0,ac=gr[0];
+    for(j=0;j<N;j++){
+      if(j===ac&&gi<gr.length-1){html+='<div class="sp"></div>';gi++;ac+=gr[gi];}
+      html+='<div class="c'+(ev?' '+ev[j]:'')+'">'+(g[j]||'')+'</div>';
+    }
+    html+='</div>';
+    if(ev){for(j=0;j<N;j++){var p=st[g[j]],v=ev[j];if(p!=='ok'&&(v==='ok'||(v==='mid'&&p!=='mid')||!p))st[g[j]]=v;}}
+  }
+  b.innerHTML=html;
+  var kb='';
+  keys.forEach(function(rw,ri){
+    kb+='<div class="kr">';
+    if(ri===2)kb+='<button class="k w" data-k="Enter">Enviar</button>';
+    rw.split('').forEach(function(l){kb+='<button class="k '+(st[l]||'')+'" data-k="'+l+'">'+l+'</button>';});
+    if(ri===2)kb+='<button class="k w" data-k="Backspace" aria-label="Borrar">Borrar</button>';
+    kb+='</div>';
+  });
+  $('#kb').innerHTML=kb;
+  var s=$('#st'),a=$('#acc');a.innerHTML='';
+  if(over()){
+    var win=rows.indexOf(sec)>-1;
+    s.textContent=win?'¡Acertaste! Era '+secret+'.':'Esta vez no. Era '+secret+'.';
+    a.innerHTML='<button id="sh">Copiar resultado</button><button id="nx" class="sec">Jugar otro artista</button>';
+    $('#sh').onclick=share;$('#nx').onclick=function(){start(false)};
+  }else{s.textContent=daily?'Artista del día. Tienes '+(MAX-rows.length)+' intentos.':'Modo libre. Tienes '+(MAX-rows.length)+' intentos.';}
+}
+function share(){
+  var map={ok:'🟩',mid:'🟨',no:'⬛'},win=rows.indexOf(sec)>-1;
+  var t='FlowRoom'+(daily?' #'+dayNum:'')+' '+(win?rows.length:'X')+'/'+MAX+'\n'+rows.map(function(g){return evalu(g).map(function(x){return map[x]}).join('')}).join('\n');
+  var out=$('#out');
+  function manual(){out.textContent=t;out.hidden=false;}
+  try{navigator.clipboard.writeText(t).then(function(){$('#st').textContent='Resultado copiado.';},manual);}catch(e){manual();}
+}
+function press(k){
+  if(over())return;
+  if(k==='Enter'){
+    if(cur.length!==N){$('#st').textContent='Faltan letras: el nombre tiene '+N+'.';return;}
+    rows.push(cur);cur='';save();draw();if(over())FR.fin('g1',rows.indexOf(sec)>-1,daily,rows.indexOf(sec)>-1?'Era '+secret+' ('+rows.length+'/'+MAX+')':'Era '+secret+'.');
+  }else if(k==='Backspace'){cur=cur.slice(0,-1);draw();}
+  else{var l=norm(k);if(l.length===1&&cur.length<N){cur+=l;draw();}}
+}
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var tg=e.target||{};if($('#g1').hidden||/^(INPUT|TEXTAREA)$/.test(tg.tagName||'')||(tg.tagName==='BUTTON'&&!tg.closest('#g1')))return;
+  if(e.key==='Enter'||e.key==='Backspace'||/^[a-zñA-ZÑ]$/.test(e.key)){e.preventDefault();press(e.key);}
+});
+$('#kb').addEventListener('click',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(k)press(k);});
+start(true);
+FR.reg('g1',{daily:function(){start(true)},free:function(){start(false)}});
+})();
+</script>
+<script>(function(){
+var $=function(s){return document.querySelector(s)};
+/* ===== DATOS =====
+   ORDEN: álbumes con la lista de canciones en su orden real (de Wikipedia y webs de música; REVISAR).
+   ALB3, TITULOS, TRACKS, TOP10: sacados de tus playlists de Spotify (Exportify), popularidad de diciembre de 2026. */
+var ORDEN=[
+{titulo:"DATA",artista:"Tainy",anio:2023,canciones:[
+["Obstáculo",["Myke Towers"]],["Pasiempre",["Arcángel","Jhay Cortez","Arca","Myke Towers","Omar Courtz"]],["Todavía",["Wisin & Yandel"]],["Fantasma | AVC",["Jhay Cortez"]],["Mojabi Ghost",["Bad Bunny"]],["11 y Once",["E.Vax","Sech"]],["Desde las 10 (Kany's Interlude)",["Kany García"]],["Mañana",["Young Miko","The Marías"]],["Buenos Aires",["Mora","Zion"]],["Colmillo",["J Balvin","Young Miko","Jowell & Randy"]],["La Baby",["Daddy Yankee","Feid","Sech"]],["Me Jodí...",["Arcángel"]],["Volver",["Rauw Alejandro","Four Tet","Skrillex"]],["En Visto",["Ozuna"]],["Lo Siento BB:/",["Bad Bunny","Julieta Venegas"]],["Si Preguntas por Mí",["Judeline","Kris Floyd"]],["Sci-Fi",["Rauw Alejandro"]],["Corleone Interlude",["Chencho Corleone"]],["Paranormal",["Álvaro Díaz"]],["Sacrificio",["Xantos"]]]},
+{titulo:"Me Muevo Con Dios",artista:"Cruzzi",anio:2023,canciones:[
+["TURBO // Epifanía",[]],["Dios #1",[]],["s3_e07_theboondocks_dvdrip.mpeg",[]],["BABI BOI",[]],["4 PREZ",[]],["Cangrinaje",[]],["Ja Morant",[]],["FAXXXxxx",[]],["ABAMA Jr. Suite",[]],["Folelé",[]],["RE-UP",[]],["Close friends ☆",[]],["1€ cada vez",[]],["Sangre y Fe",[]],["goofy ahh luv joint",[]],["LUISAViAROMA",[]],["Retro 11s",[]],["Corintios 13:12",[]],["Movezz en silencio",[]],["G WAGON",[]],["Practice",[]],["Fabiola",[]],["Me Muevo Con Dios",[]]]},
+{titulo:"El Madrileño",artista:"C. Tangana",anio:2021,canciones:[
+["Demasiadas Mujeres",[]],["Tú Me Dejaste De Querer",["Niño de Elche","La Húngara"]],["Comerte Entera",["Toquinho"]],["Nunca Estoy",[]],["Párteme la Cara",["Ed Maverick"]],["Ingobernable",["Gipsy Kings"]],["Nominao",["Jorge Drexler"]],["Un Veneno (G Mix)",["José Feliciano","Niño de Elche"]],["Te Olvidaste",["Omar Apollo"]],["Muriendo de Envidia",["Eliades Ochoa"]],["Cambia!",["Carín León","Adriel Favela"]],["Cuándo Olvidaré",["Pepe Blanco"]],["Los Tontos",["Kiko Veneno"]],["Hong Kong",["Andrés Calamaro"]]]},
+{titulo:"Buenas Noches",artista:"Quevedo",anio:2024,canciones:[
+["Kassandra",[]],["Duro",[]],["Iguales",[]],["Gran Vía",["Aitana"]],["Chapiadora.com",[]],["Por Atrás",[]],["14 Febreros",["Sin Nombre"]],["La 125",["Yung Beef"]],["Halo",["La Pantera"]],["Mr.Moondial",["Pitbull"]],["Qué Asco De Todo",[]],["Noemú",[]],["Shibatto",[]],["Los Días Contados",["Rels B"]],["El Estribillo",[]],["Amaneció",["De La Rose","De La Ghetto"]],["Te Fallé",["Sech"]],["Buenas Noches",[]]]},
+{titulo:"Saturno",artista:"Rauw Alejandro",anio:2022,canciones:[
+["Saturno",[]],["Punto 40",["Baby Rasta"]],["Más de Una Vez",[]],["Lejos del Cielo",[]],["Dejau'",["DJ Playero"]],["Gatas",["Chris Palace"]],["Panties y Brasieres",["Daddy Yankee"]],["Cazadores",["Arcángel"]],["Deca' a Las Vegas",[]],["Qué Rico Chingamos",[]],["Ron Cola",["Súbelo NEO"]],["No Me Sueltes",[]],["Verde Menta",[]],["Corazón Despeinado",[]],["Dime Quién????",[]],["Rauleeto (Skit)",[]],["De Carolina",["DJ Playero"]],["Lokera",["Lyanno","Brray"]]]},
+{"titulo":"Vice Versa","artista":"Rauw Alejandro","anio":2021,"canciones":[["Todo de Ti",[]],["Sexo Virtual",[]],["Nubes",[]],["Desesperados",["Chencho Corleone"]],["2/Catorce",["Mr. Naisgai"]],["Aquel Nap ZzZz",[]],["Cúrame",[]],["Cosa Guapa",[]],["Desenfocao'",[]],["¿Cuándo Fue?",["Tainy"]],["La Old Skul",[]],["¿Y Eso?",[]],["Tengo un Pal",["Lyanno","Caleb Calloway"]],["Brazilera",["Anitta"]]]},
+{"titulo":"Feliz Cumpleaños Ferxxo Te Pirateamos el Álbum","artista":"Feid","anio":2022,"canciones":[["Intro",[]],["Castigo",[]],["Feliz Cumpleaños Ferxxo",[]],["Nieve",[]],["Ferxxo 100",[]],["Belixe",[]],["XQ Te Pones Así",["Yandel"]],["X20X",[]],["Prohibidox",[]],["Lady Mi Amor",[]],["Quemando Calorías",["Sky Rompiendo"]],["Aguante",[]],["Si Te La Encuentras Por Ahí",[]],["Normal",[]],["La Buena Fai",[]]]},
+{"titulo":"DeBÍ TiRAR MáS FOToS","artista":"Bad Bunny","anio":2025,"canciones":[["Nuevayol",[]],["Voy a Llevarte Pa' PR",[]],["Baile Inolvidable",[]],["Perfumito Nuevo",["RaiNao"]],["Weltita",["Chuwi"]],["Veldá",["Omar Courtz","Dei V"]],["El Clúb",[]],["Ketu Tecré",[]],["Bokete",[]],["Kloufrens",[]],["Turista",[]],["Café con Ron",["Los Pleneros de la Cresta"]],["Pitorro de Coco",[]],["Lo Que Le Pasó a Hawaii",[]],["Eoo",[]],["DTMF",[]],["La Mudanza",[]]]},
+{"titulo":"Nadie Sabe Lo Que Va a Pasar Mañana","artista":"Bad Bunny","anio":2023,"canciones":[["Nadie Sabe",[]],["Monaco",[]],["Fina",["Young Miko"]],["Hibiki",["Mora"]],["Mr. October",[]],["Cybertruck",[]],["Vou 787",[]],["Seda",["Bryant Myers"]],["Gracias por Nada",[]],["Teléfono Nuevo",["Luar la L"]],["Baby Nueva",[]],["Mercedes Carota",["YovngChimi"]],["Los Pits",[]],["Vuelve Candy B",[]],["Baticano",[]],["No Me Quiero Casar",[]],["Where She Goes",[]],["Thunder y Lightning",["Eladio Carrión"]],["Perro Negro",["Feid"]],["Europa :(",[]],["Acho PR",["Arcángel","De la Ghetto","Ñengo Flow"]],["Un Preview",[]]]},
+{"titulo":"Oasis","artista":"J Balvin y Bad Bunny","anio":2019,"canciones":[["Mojaíta",[]],["Yo Le Llego",[]],["Cuidao por Ahí",[]],["Qué Pretendes",[]],["La Canción",[]],["Un Peso",["Marciano Cantero"]],["Odio",[]],["Como un Bebé",["Mr Eazi"]]]},
+{"titulo":"Inter Shibuya - La Mafia","artista":"Feid","anio":2021,"canciones":[["Corone",[]],["Chimbita",["Sky Rompiendo"]],["Tengo Fe",[]],["Como Cuando",[]],["Jordan IV",[]],["Fumeteo",[]],["Purrito Apa",["ICON"]],["XXXX",[]],["Ferxxo VI",[]],["Hulu",[]],["Hectol",[]],["El Padrino",[]],["Te Mata",[]],["14 de Febrero",[]],["Si Tú Supieras",[]],["Vacaxiones",[]],["Friki",["Karol G"]],["Monastery",["Ryan Castro"]],["Comment",[]],["8 Diax",[]],["Rudeboyz",["The Rudeboyz"]],["Amor de mi Vida",[]],["Fumeteo - Remix",["Eladio Carrión","Mora"]],["Mionca al Bloque",["Sael"]]]},
+{"titulo":"Un Verano Sin Ti","artista":"Bad Bunny","anio":2022,"canciones":[["Moscow Mule",[]],["Después de la Playa",[]],["Me Porto Bonito",["Chencho Corleone"]],["Tití Me Preguntó",[]],["Un Ratito",[]],["Yo No Soy Celoso",[]],["Tarot",["Jhayco"]],["Neverita",[]],["La Corriente",["Tony Dize"]],["Efecto",[]],["Party",["Rauw Alejandro"]],["Aguacero",[]],["Enséñame a Bailar",[]],["Ojitos Lindos",["Bomba Estéreo"]],["Dos Mil 16",[]],["El Apagón",[]],["Otro Atardecer",["The Marías"]],["Un Coco",[]],["Andrea",["Buscabulla"]],["Me Fui de Vacaciones",[]],["Un Verano Sin Ti",[]],["Agosto",[]],["Callaíta",["Tainy"]]]},
+{"titulo":"YHLQMDLG","artista":"Bad Bunny","anio":2020,"canciones":[["Si Veo a Tu Mamá",[]],["La Difícil",[]],["Pero Ya No",[]],["La Santa",["Daddy Yankee"]],["Yo Perreo Sola",["Nesi"]],["Bichiyal",["Yaviah"]],["Soliá",[]],["La Zona",[]],["Que Malo",["Ñengo Flow"]],["Vete",[]],["Ignorantes",["Sech"]],["A Tu Merced",[]],["Una Vez",["Mora"]],["Safaera",["Jowell & Randy","Ñengo Flow"]],["25/8",[]],["Está Cabrón Ser Yo",["Anuel AA"]],["Puesto Pa' Guerrial",["Myke Towers"]],["P FKN R",["Kendo Kaponi","Arcángel"]],["Hablamos Mañana",["Duki","Pablo Chill-E"]],["<3",[]]]},
+{"titulo":"Ferxxo (Vol 1: M.O.R)","artista":"Feid","anio":null,"canciones":[["XX",[]],["Ateo",[]],["Xntxs",[]],["Fresh Kerias",["Maluma","Sky"]],["Porfa",["Justin Quiles"]],["Borraxxa",["Manuel Turizo"]],["Cu U U U Ux",[]],["X19X",[]],["Relxjxte",["Sky"]],["Videitoxx",[]],["Excxsxs",[]],["Morxx",[]],["El Cuxrto de Ferxxo",[]],["Tx Vxs",[]],["Perreoxoxo",[]],["Avxntadxr",[]]]},
+{"titulo":"Sauce Boyz 2","artista":"Eladio Carrión","anio":2021,"canciones":[["Par de Tenis",[]],["Claro Cristal",[]],["No Te Deseo el Mal",["Karol G"]],["Flores en Anónimo",[]],["Fuego",[]],["Miradas Raras",["Sech"]],["Me Gustas Natural",["Rels B"]],["Quienes Son Ustedes",[]],["Alejarte de Mi",["Jay Wheeler"]],["Gastar",[]],["Hola Como Vas",[]],["Sin Frenos",["Bizarrap","Duki"]],["Socio",["Luar la L"]],["Jóvenes Millonarios",["Myke Towers"]],["No Me Importa un Carajo",["Ovi"]],["Mami Dijo",[]],["Cheque",["Jon Z","Noriel"]],["Como Sea",["Arcángel"]],["Primera Vez",["Nicky Jam"]],["Cuarentena",[]],["Touch Your Body",[]],["Sauce Boy Freestyle 5",[]]]},
+{"titulo":"Emmanuel","artista":"Anuel AA","anio":2020,"canciones":[["No Llores Mujer",["Travis Barker"]],["Somo o No Somos",[]],["Reggaetonera",[]],["Jangueo",["Tego Calderón"]],["Hasta Que Dios Diga",["Bad Bunny"]],["Narcos",[]],["Fútbol y Rumba",["Enrique Iglesias"]],["Que Se Joda",["Farruko","Zion"]],["Ferrari",["Lil Wayne"]],["El Manual",[]],["Antes y Después",["Kendo Kaponi","Yandel","Ñengo Flow"]],["¿Los Hombres No Lloran?",[]],["Así Soy Yo",["Bad Bunny"]],["El Problema",[]],["Bandido",["Mariah Angeliq"]],["Rifles Rusos",["Tego Calderón"]],["Mi Vieja",[]],["Nubes Negras",[]],["Tocándote",[]],["Estrés Postraumático",[]]]},
+{"titulo":"Nacer de Nuevo","artista":"JC Reyes","anio":null,"canciones":[["Deseo",[]],["Contar",[]],["Tokyo",[]],["Así",[]],["Ninfo",[]],["My shorty",[]],["A nadie",[]],["1GR",[]],["Remedio",[]],["Mueve ese culo",[]],["Flipa",[]],["Celosa",[]],["Love to the city",[]]]},
+{"titulo":"La Madrugá","artista":"Delaossa","anio":null,"canciones":[["Un Gran Sueño",[]],["2 The Sky",[]],["Rey",[]],["Si Tu Supieras",[]],["La Barra Del Bar",[]],["Vulnerable",[]],["Bling Bling",[]],["Elíseos",[]],["Ángel",[]],["Cuánto Falta",[]],["Demonios De Blanco",[]],["Mariposas Rojas",[]],["Limón Y Sal",[]],["Nueva Season",[]],["Still Luvin",[]],["Estrella",[]],["Otro Amanecer",[]]]},
+{"titulo":"Ferxxocalipsis","artista":"Feid","anio":2023,"canciones":[["ALAKRAN",[]],["50 PALOS",[]],["LA VUELTA",["Mañas Ru-Fino"]],["CUÁL ES ESA",["Pirlo"]],["INTERLUDE",[]],["LUNA",["ATL Jacob"]],["ESQUIRLA",[]],["DESQUITE",[]],["YO AK",["Jhay P"]],["CLASSY 101",["Young Miko"]]]},
+{"titulo":"El último tour del mundo","artista":"Bad Bunny","anio":2020,"canciones":[["EL MUNDO ES MÍO",[]],["TE MUDASTE",[]],["HOY COBRÉ",[]],["MALDITA POBREZA",[]],["LA NOCHE DE ANOCHE",["Rosalía"]],["TE DESEO LO MEJOR",[]],["YO VISTO ASÍ",[]],["HACIENDO QUE ME AMAS",[]],["BOOKER T",[]],["LA DROGA",[]],["DÁKITI",["Jhayco"]],["TRELLAS",[]],["SORRY PAPI",["Abra"]],["120",[]],["ANTES QUE SE ACABE",[]],["CANTARES DE NAVIDAD",["Trío Vegabajeño"]]]},
+{"titulo":"X 100pre","artista":"Bad Bunny","anio":2018,"canciones":[["NI BIEN NI MAL",[]],["200 MPH",["Diplo"]],["¿QUIÉN TÚ ERES?",[]],["CARO",[]],["TENEMOS QUE HABLAR",[]],["OTRA NOCHE EN MIAMI",[]],["SER BICHOTE",[]],["SI ESTUVIÉSEMOS JUNTOS",[]],["SOLO DE MÍ",[]],["CUANDO PERRIABAS",[]],["LA ROMANA",["El Alfa"]],["COMO ANTES",[]],["RLNDT",[]],["ESTAMOS BIEN",[]],["MÍA",["Drake"]]]},
+{"titulo":"Microdosis","artista":"Mora","anio":2022,"canciones":[["badtrip :(",[]],["2010",[]],["MEMORIAS",["Jhayco"]],["ROBERT DE NIRO",[]],["PECADO",[]],["LINDOR",[]],["TUS LÁGRIMAS",["Sech"]],["ESCALOFRÍOS",[]],["PLAYA PRIVADA",["Elena Rose"]],["LEJOS DE TI",[]],["QSY",[]],["TU AMIGO",["Zion"]],["ORO ROSADO",[]],["LA INOCENTE",["Feid"]],["OJOS COLORAU",[]]]},
+{"titulo":"Paraíso","artista":"Mora","anio":2022,"canciones":[["BIENVENIDA AL PARAÍSO",[]],["DOMINGO DE BOTE",[]],["APA",["Quevedo"]],["CALENTÓN",[]],["COSITAS",["paopao"]],["EN LA ORILLA",[]],["MODELITO",["YOVNGCHIMI"]],["CASUALIDAD",[]],["AIRBNB",["De La Ghetto"]],["TÚ SABES DONDE VIVO",[]],["EIVISSA",["Danny Ocean"]],["¿CÓMO HAS ESTAU?",[]],["MALAFAMA",[]],["QUÉ HABILIDAD",[]]]},
+{"titulo":"Primer día de clases","artista":"Mora","anio":2021,"canciones":[["PRIMER DÍA DE CLASES",[]],["LA RECETA",["Juliito"]],["TUYO",[]],["CUÁNDO SERÁ",["Lunay"]],["VOLANDO",[]],["512",["Jhayco"]],["LA CARITA",[]],["¿QUÉ TÚ DICES?",["Omy de Oro"]],["TE CONOCÍ PERRIANDO",[]],["AFUEGO",[]],["VACÍO",[]],["FIN DEL MUNDO",[]],["EN UN AVIÓN",["Arcángel"]],["DESAPARECER",[]],["NO DIGAS NADA",["Farruko"]],["PÉGATE (REMIX)",["Jhayco"]]]},
+{"titulo":"Sauce Boyz","artista":"Eladio Carrión","anio":2020,"canciones":[["VIDA BUENA",[]],["HIELO",["Jhayco"]],["3 AM",["Brytiago"]],["MALA MÍA",["Miky Woodz"]],["MI ERROR (REMIX)",["Wisin & Yandel","Zion & Lennox","Lunay"]],["ACTRIZ",["Arcángel"]],["LLUVIA (REMIX)",["Lyanno","Amenazzy","Rauw Alejandro"]],["MI FUNERAL",["Ñengo Flow","J Balvin"]],["KEMBA WALKER",["Bad Bunny"]],["HUH?",["Smokepurpp"]],["RÁPIDO",["Jon Z","Noriel"]],["CORONÉ",[]],["HENNESSY",["Cazzu","Cosculluela"]],["SAFE WITH ME",["Lil Mosey"]],["PONTE LINDA",[]],["MI ERROR",["Zion"]]]},
+{"titulo":"Monarca","artista":"Eladio Carrión","anio":2021,"canciones":[["MÍRAME",[]],["MARIPOSAS",[]],["NENA BUENA",["Lunay"]],["PROGRESO",[]],["TODO O NADA",["Corina Smith"]],["TATA",["J Balvin"]],["MAMI ME PREGUNTA SI TRAPEO",[]],["TORETTO",[]],["ELE UVE (REMIX)",["Natanael Cano","Ovi","Noriel"]],["SAUCE BOY FREESTYLE 3",[]],["ADIÓS",[]],["DISCOTECA",["Yandel","Cazzu"]],["4 AM",[]],["MALA MÍA 2",[]]]},
+{"titulo":"Sen2 Kbrn Vol. 1","artista":"Eladio Carrión","anio":2021,"canciones":[["GUERRERO",[]],["MIDAS",[]],["5 STAR",[]],["PROBLEMAS",[]],["PAZ MENTAL",[]],["SAUCE BOY FREESTYLE 4",[]],["AL CAPONE",[]],["LA H",[]],["LA NOVENA",[]]]},
+{"titulo":"Sol María","artista":"Eladio Carrión","anio":2024,"canciones":[["BENDECIDO",[]],["LA CANCIÓN FELIZ DEL DISCO",["Milo J"]],["TQMQA",[]],["SONRISA",[]],["SIGO ENAMORAU'",["Yandel"]],["TU RITMO",[]],["HEY LIL MAMA",["Rauw Alejandro"]],["TRANQUILA BABY",[]],["TANTA DROGA",["Arcángel","De La Ghetto"]],["EL MALO",["Sech"]],["FÉ, COJONES Y PACIENCIA",[]],["TODO LIT",["Duki"]],["THAT MOTHER***** ELADIO (SKIT)",[]],["MENCIONAR",[]],["RKO",[]],["LUCHAS MENTALES",[]],["MAMA'S BOY",["Nach"]]]},
+{"titulo":"La Isla LP","artista":"Rels B","anio":2020,"canciones":[["LA PRISIÓN",[]],["YO TENGO UN ÁNGEL",[]],["UNA CUMBIA TRISTE",[]],["UN VERANO EN MALLORCA",[]],["ME OLVIDÉ DE LOS 2",[]],["NO TE IMAGINAS",["Morad"]],["LÁGRIMAS DE COCODRILO",[]],["LIBRE SIN DINERO",[]],["CULPABLE",["Kaydy Cain"]],["LA ÚLTIMA CANCIÓN",[]]]},
+{"titulo":"Happy Birthday Flakko","artista":"Rels B","anio":2019,"canciones":[["HAPPY BIRTHDAY FLAKKO",[]],["¿Y TÚ QUÉ?",[]],["ORGULLO",[]],["SIN MIRAR LAS SEÑALES",[]],["¿CÓMO TE VA, QUERIDA?",["Don Patricio"]],["LA LATINA",[]],["OTRO CHEKE",["Duki","The Rudeboyz"]],["SI NO TE VEO",[]],["QUÉDATE, TE QUIERO",[]]]},
+{"titulo":"Flakk Daniel's LP","artista":"Rels B","anio":2018,"canciones":[["OPEN YOUR EYES",[]],["LOVE IT",[]],["ES MEJOR",[]],["REINA DE PIKAS",[]],["DILES",[]],["BUENOS GENES",["Dellafuente"]],["FLAKK'S PLAN",[]],["DIME QUE NO",[]],["LEJOS DE TI",[]],["SI ME MUERO",["D.L. Blando"]]]},
+{"titulo":"Inéditos","artista":"Rels B","anio":2017,"canciones":[["BORRACHO EN EL SALÓN",[]],["DON'T TELL MY MAMÁ",[]],["PALM TREE",[]],["HOOD GIRL",[]],["MR. INTERNACIONAL",[]],["SKINNYFLAKKKKKK",[]],["TIENES EL DON",[]],["REALLY ON",["Recycled J"]],["LOW COST",[]]]},
+{"titulo":"Boys Don't Cry","artista":"Rels B","anio":2016,"canciones":[["MAMÁ & PROMETIDA",[]],["RE-MEMBER",[]],["FIESTA EN KELI",[]],["SKIT - AFTER PARTY",[]],["VAMOS A MIRARNOS",[]],["AL CARAJO",["DJ Nakad"]],["SKIT - TIPO EDUCADO",[]],["BAILA MÁS",["Javier Simón"]],["MADE IN TAIWAN",[]],["AGASSI",["Bejo"]],["MONEY OVER BITCHES",[]],["SKIT - KINGS NEVER DIE",[]]]},
+{"titulo":"Player Hater","artista":"Rels B","anio":2015,"canciones":[["INTRO PLAYER HATER",[]],["BIG PLAN$$$$",[]],["WORD UP",[]],["SINNER",[]],["BLUE",[]],["STAY",[]],["WINNER",[]],["MARY JANE",[]]]},
+{"titulo":"Real Hasta la Muerte","artista":"Anuel AA","anio":2018,"canciones":[["NA' NUEVO",[]],["QUIERE BEBER",[]],["HIPÓCRITA",["Zion"]],["MODO DE AVIÓN",[]],["BANDOLERA",[]],["PENSANDO EN TI",["Wisin"]],["BRINDEMOS",["Ozuna"]],["ESPINA",[]],["TÚ NO LO AMAS",[]],["NATURALEZA",[]],["YEEZY",["Ñengo Flow"]],["TE NECESITO",[]]]},
+{"titulo":"Las Leyendas Nunca Mueren","artista":"Anuel AA","anio":2021,"canciones":[["REAL HASTA LA MUERTE",[]],["NORTH CAROLINA",["Eladio Carrión"]],["1942",[]],["RICK FLAIR",[]],["PIN",[]],["MCGREGOR",[]],["LLORANDO EN UN FERRARI",[]],["LEYENDA",[]],["ESA CRUZ",[]],["300",[]],["EXIT",[]],["UNA PALABRA",[]],["DICTADURA",[]],["MI VOZ CUESTA UN BILLÓN",["Mora"]],["SÚBELO",["Myke Towers","Jhayco"]],["ÚLTIMA CANCIÓN",[]]]},
+{"titulo":"Le Clique: Vida Rockstar (X)","artista":"Jhayco","anio":2024,"canciones":[["VIDA ROCKSTAR",[]],["GRECIA",[]],["PORSCHE CARRERA",["Yandel","Haze"]],["NATURAL",[]],["EN LA BENTLEY",[]],["PASSOA",["Kapo"]],["EL FINAL",[]],["58",["Dei V"]],["100 GRAMOS",[]],["HABIBI",[]],["XX",[]],["HOLANDA",[]],["QUIMIK",["Omar Courtz"]],["0 MILLAS",[]],["LE CLIQUE",["DJ Khaled","YOVNGCHIMI"]],["NO ENTIENDO",["Eladio Carrión","Omar Courtz"]],["VIENE BASQUIAT…",[]],["MURCI",[]],["2C",[]],["FERRAGAMO",[]],["MOKAI",[]],["JOE",[]],["GRAXXX & QSJM",[]],["3D",["Tivi Gunz","De La Rose"]],["MAMI CHULA",["Quevedo"]],["EX-SPECIAL",["Peso Pluma"]],["TORII",[]],["KTM",["Bryant Myers","Luar La L"]],["CUERPECITO",[]]]},
+{"titulo":"Timelezz","artista":"Jhayco","anio":2021,"canciones":[["DILEMA",[]],["TOKYO",[]],["ESTA DEJÁ",[]],["LEY SECA",["Anuel AA"]],["LOS ROMPEDISKOTEKA",[]],["EN MI CUARTO",["Skrillex"]],["MI VICIO",[]],["DALE COMO ES",[]],["NOS MATAMOS",[]],["ROPA INTERIOR",["Kendo Kaponi"]],["LOS BANDOLEROS",["Arcángel"]],["ME EXTRAÑA",[]],["DILE (HOMENAJE)",[]],["CHRISTIAN DIOR",[]],["LOS BO",["Myke Towers"]],["KOBE EN LA 2.0",[]],["ETERNAMENTE",["Buscabulla"]]]},
+{"titulo":"Donde Quiero Estar","artista":"Quevedo","anio":2023,"canciones":[["INTRO - SPEECH CRUZZI",["Cruzzi"]],["AHORA QUÉ",[]],["YANKEE",[]],["VISTA AL MAR",[]],["PLAYA DEL INGLÉS",["Myke Towers"]],["SIN SEÑAL",["Ovy On The Drums"]],["DAME",["Omar Montes"]],["CUÉNTALE",[]],["LUCES AZULES",[]],["PUNTO G",[]],["MUÑECA",["JC Reyes"]],["WANDA",[]],["ME FALTA ALGO",[]],["LISBOA",[]],["ÉRAMOS DOS",[]],["DONDE QUIERO ESTAR",[]]]},
+{"titulo":"Moonlight922","artista":"Cruzzi","anio":2020,"canciones":[["922 928",[]],["MI ISLA / 10K",[]],["VVS",[]],["OJITOS AGUAOS",[]],["LO PUES INTENTAR",[]],["BALAPERDIDA",["Flavio Rodríguez"]],["MINA EL HAMMANI",[]],["SLOW MO",["4FLEX"]],["TENTACIONES",["Abhir"]],["CUANDO ESTOY MAL",[]],["MOONLIGHT",["Alba Reche"]],["EN BAJO PERFIL",[]],["DOBLE TICK AZUL",["Sofi de la Torre"]]]},
+{"titulo":"Maracucho Bueno Muere Chiquito","artista":"Cruzzi","anio":2018,"canciones":[["MARACUCHO BUENO / MUERE CHIQUITO",[]],["TE ENAMORASTE DE UN G",["Sholo Truth"]],["FORBES",["Malcriao"]],["CUENTA CONMIGO",[]],["COQUITO LA PIEZA",[]],["DE AYER PARA HOY",[]],["MAJALULO",["Dawaira"]],["TOKYO DRIFT",[]],["UN FLEJE (WAYNE CHIQUITITO SKIT)",[]],["CHIVATOS",[]],["TODOS ESOS GOLFOS",[]],["AHÍ FUERA (NO HAY REGLAS)",[]],["ÚNICO",[]],["BANDIDA",[]],["NO HAY PERDÓN",["Dano"]]]},
+{"titulo":"Por Si Mañana No Estoy","artista":"Omar Courtz","anio":2026,"canciones":[["OUTRO",[]],["EL MUNDO SE VA A ACABAR",["KARBeats"]],["FOREVER TU GANTEL",["Ñengo Flow"]],["L a k e n o s h i",[]],["VAMOaCOCHI",[]],["SUSU",[]],["SIRENA",[]],["GANTEL y BELLAKz",["Bassyy"]],["SI ESTÁS CON ALGUIEN",[]],["Dulces SueñoZzz (+INTERLUDIO)",["Rubí"]],["$UELTA GATITA $UELTA",["Dei V","Clarent","Tito El Bambino"]],["WHAT U NEED? (SexPlaylist 2)",["Myke Towers"]],["WO OH OH",["ROA"]],["KOKO",[]],["COMERNOS",["Bad Gyal"]],["SKY",[]],["MOONLIGHT",["Eladio Carrión"]],["POR SI MAÑANA NO ESTOY",[]]]},
+{"titulo":"Yipiyou","artista":"Fernando Costa","anio":2018,"canciones":[["INTRO",["Blasfem"]],["POR LA CALLE ABAJO",["Big Jay"]],["DANGER",["Denom","Blasfem"]],["COWBOYS",["J. Demers"]],["GUSANOS DE SEDA",["Kvinz"]],["MONFRERO",["Petit Ribery","Blasfem"]],["INTERLUDIO",["Kvinz"]],["NARCOLEPSIA",["Chicho Beats"]],["DINAMO",["Chicho Beats"]],["PA QUE LO GOCEN",["Dollar Selmouni","Blasfem"]],["AVISOS PARENTALES",["J. Dose","Blasfem"]],["REINA",["Ayax y Prok","Blasfem"]],["QUÉ MÁS DA",["Blasfem"]],["DALE",["J. Dose","A. Mik"]],["BÁILAME LA MIRADA",["Noise System"]]]}
+];
+var ALB3=[{"t":"Un Verano Sin Ti","a":"Bad Bunny","y":"2022","n":23,"c":["Buscabulla","The Marías","Tainy","Bomba Estéreo","JHAYCO","Tony Dize","Chencho Corleone","Rauw Alejandro"]},{"t":"Me Muevo Con Dios","a":"Cruzzi","y":"2023","n":20,"c":["Miky Woodz","Hoke","LEÏTI","La Pantera","Boj","Kris Floyd","Chita","Quevedo","LaBlackie"]},{"t":"SAYONARA","a":"Alvaro Diaz","y":"2024","n":18,"c":["Feid","Tainy","Sen Senra","Rauw Alejandro","Young Cister","Nsqk","paopao","Mora","Aron"]},{"t":"BUENAS NOCHES","a":"Quevedo","y":"2024","n":18,"c":["Aitana","Sin Nombre","Yung Beef","La Pantera","Pitbull","Rels B","De La Rose","De La Ghetto","Sech"]},{"t":"YHLQMDLG","a":"Bad Bunny","y":"2020","n":17,"c":["Mora","Sech","Ñengo Flow","Yaviah","Daddy Yankee","Jowell & Randy","Anuel AA","Duki","Pablo Chill-E","Myke Towers"]},{"t":"DeBÍ TiRAR MáS FOToS","a":"Bad Bunny","y":"2025","n":17,"c":["RaiNao","Chuwi","Omar Courtz","Dei V","Los Pleneros de la Cresta"]},{"t":"La Madrugá","a":"Delaossa","y":"2025","n":17,"c":["Tijeritas","Pepe y Vizio","KIDDO","Nicki Nicole","Cruzzi","Recycled J","Quevedo","Bigla The Kid","Andrés Calamaro"]},{"t":"Timelezz","a":"JHAYCO","y":"2021","n":16,"c":["Buscabulla","Kendo Kaponi","Myke Towers","Anuel AA","Skrillex"]},{"t":"Sol María","a":"Eladio Carrion","y":"2024","n":16,"c":["Milo j","Yandel","Rauw Alejandro","Arcángel","De La Ghetto","Sech","Duki","Nach"]},{"t":"DONDE QUIERO ESTAR","a":"Quevedo","y":"2023","n":15,"c":["Ovy On The Drums","Myke Towers","Omar Montes","JC Reyes"]},{"t":"MICRODOSIS","a":"Mora","y":"2022","n":15,"c":["JHAYCO","Zion","ELENA ROSE","Feid","Sech"]},{"t":"ESTRELLA","a":"Mora","y":"2023","n":15,"c":["Yandel","SAIKO","Arcángel","RaiNao","Dei V","Alvaro Diaz"]},{"t":"EL ÚLTIMO TOUR DEL MUNDO","a":"Bad Bunny","y":"2020","n":14,"c":["ABRA","ROSALÍA","JHAYCO"]},{"t":"LYKE MIKE","a":"Myke Towers","y":"2021","n":14,"c":["Ñengo Flow","Jon Z","Sahir"]},{"t":"SAKURA","a":"SAIKO","y":"2024","n":14,"c":["DELLAFUENTE","Sky Rompiendo","Omar Montes","J Balvin","Mora","Caleb Calloway","Bryant Myers","JC Reyes","Dei V"]},{"t":"MOR, No Le Temas a La Oscuridad","a":"Feid","y":"2023","n":13,"c":["Ñengo Flow","Rema","Ryan Castro","Young Cister","Pailita","Cupido"]},{"t":"NACER DE NUEVO","a":"JC Reyes","y":"2025","n":13,"c":["Sky Rompiendo","Ozuna","Galee Galee","Fito la R","De La Rose","MC Menor JP","De La Ghetto","Ñengo Flow","Dowel King","Big Papa313","Pirlo","Gloosito","Dei V","David Marley"]},{"t":"Yipiyou","a":"FERNANDOCOSTA","y":"2018","n":12,"c":["Blasfem","Noise System","Kvinz","Jdemers","Chicho Beats","Big Jay","Denom","Dollar Selmouni","Ayax y Prok","J Dose","Petit Ribery"]},{"t":"VICE VERSA","a":"Rauw Alejandro","y":"2021","n":11,"c":["Tainy","Lyanno","Caleb Calloway","Chencho Corleone","Mr. Naisgai"]},{"t":"DATA","a":"Tainy","y":"2023","n":11,"c":["Rauw Alejandro","Bad Bunny","Julieta Venegas","JHAYCO","Arcángel","Myke Towers","Omar Courtz","Arca","Alvaro Diaz","Sech","E.VAX","Mora","Zion","Daddy Yankee","Feid","Kris Floyd","Judeline"]},{"t":"BBO","a":"Hoke","y":"2022","n":10,"c":["Louis Amoeba","Ébano","Ergo Pro","Ill Pekeño","Cruzzi"]},{"t":"Monarca","a":"Eladio Carrion","y":"2021","n":10,"c":["Yandel","Cazzu","Corina Smith","J Balvin","Natanael Cano","Ovi","Noriel"]},{"t":"Konbanwa","a":"Sticky M.A.","y":"2020","n":10,"c":["Jambo","LEÏTI","IAMTOMMY","C. Tangana","Royce Rolo","Lusi","Polimá Westcoast","Steve Lean","Juicy BAE"]},{"t":"5ta Dimensión","a":"Sticky M.A.","y":"2019","n":10,"c":["Steve Lean","Duki","Polimá Westcoast"]},{"t":"Boys Don't Cry","a":"Rels B","y":"2016","n":10,"c":["Javier Simon","DJ Naked","BEJO"]},{"t":"Sauce Boyz 2","a":"Eladio Carrion","y":"2021","n":9,"c":["Rels B","Myke Towers","Bizarrap","Duki","KAROL G","Jay Wheeler"]},{"t":"3MEN2 KBRN","a":"Eladio Carrion","y":"2023","n":9,"c":["Myke Towers","SHB","Hydro","Bad Bunny"]},{"t":"Corazón Verde","a":"Sticky M.A.","y":"2021","n":9,"c":["Polimá Westcoast","DRED BEY","I-Ace","Fabianni","60k Cvndy","LEÏTI","Nadddot","Jambo","Rojuu","Harto Rodríguez"]},{"t":"Los Green Lanters","a":"JC Reyes","y":"2021","n":9,"c":["Camin","Bandaga","Fito la R","Cano","SAIKO","Jvnquera"]},{"t":"FERXXOCALIPSIS","a":"Feid","y":"2023","n":9,"c":["Mañas Ru-Fino","Pirlo","ATL Jacob","Jhay P"]},{"t":"Sauce Boyz","a":"Eladio Carrion","y":"2020","n":8,"c":["Brytiago","Miky Woodz","Smokepurpp","Bad Bunny","JHAYCO","Zion","Zion & Lennox","Wisin & Yandel","Lunay"]},{"t":"Certified Lover Boy","a":"Drake","y":"2021","n":8,"c":["Travis Scott","Lil Baby","21 Savage","Project Pat","Future","Young Thug","Lil Durk","GIVĒON"]}];
+var TITULOS=["#Update","*Luna Roja*","0 Sentimientos (Remix) [feat. Noriel, Darkiel, Lyan, Messiah & Baby Rasta]","1% (Remix)","105 F Remix","111","13/18","1371 KM","166","17","2 Opciones","23 Preguntas","2xLL","3 de Abril","3: 45","3MEN2 KBRN","42","47 (Remix)","54+1","5ta Dimensión","6PM EN MALLORCA","7 Lágrimas (Remix)","808","911 (Remix)","?","A 300","A Mí","a new star (1 9 9 3)","A.D.R.O.M.I.C.F.M.S. 1","A.D.R.O.M.I.C.F.M.S. 2","Acapella (feat. Bryant Myers, El Alfa, Jon Z, Myke Towers & Almighty)","Adictiva","Adicto (with Anuel AA & Ozuna)","Afro","Afrodisíaco","Agila","Ahora y Siempre","AIAIAI","Air Drop","ALMAS GEMELAS","AM Remix","Amantes & Amigos","Amor Escupido","Amorfoda","Animal","Ansia Viva","Antes","Antes de Ameri","Anti Social Cool Kid","Antidepresivos","Arena y Sal","Asesina","Asesina (Remix)","ASTROWORLD","Atrevido","Ausente","Autobús Noctámbulo","Avida Dollars","Azulejos de Corales","Aún Más Curiosa La Cara De Tu Padre","B11 (feat. Myke Towers)","Baby Otaku","BACK TO ROCKPORT","BAHÍA DUCATI","Bajo El Sol","BB ;(","BBO","beerbongs & bentleys","Belfast","Bendecido","Benicàssim (feat. InnerCut)","Berlanga","Berlín (feat. InnerCut)","BIEN O MAL","Bien:(","Birds In The Trap Sing McKnight","Biribibae","BLACKOUT","Blow Up","Blue Sundays","Bonita","BORRACHO Y LOCO","Boys Don't Cry","Brigantes","Buenas","BUENAS NOCHES","Bukowski","Cafe Malibú","Calavera no chilla (feat. Nic)","Calle Amor","Cambio de Clima","Cara y cruz","CARNET","Carretera","CASSETTE 01","Cayó La Noche (feat. Abhir Hathi, Bejo, EL IMA & Cruzzi)","Celine (with Kidd Keo)","Certified Lover Boy","Chacho (feat. fernandocosta)","Chico Malo","CHULA","Cicatrices","Cierre","Cinderella","City Pop","CLASSY 101","Codeine Crazy (Spanish Remix)","Columbia","Como Antes","COMUNA 3","Conexión","Consentia","Corazón en llamas","Corazón Roto (Remix)","Corazón Verde","COSAS QUE NO TE DIJE","Coupé","CRUSH","Cuatro Babys (feat. Trap Capos, Noriel, Bryant Myers & Juhn)","Cuerpecito","Cuéntaselo a Otro","CÓDIGOS","cómo dormiste?","CÓMO SE SIENTE (Remix)","Dark Lane Demo Tapes","Darte Remix","DATA","De Tanto Chimbiar","DeBÍ TiRAR MáS FOToS","Demasiao","Descanso En Poder","Desde el Fin del Mundo","Diablo (Remix)","Diabólica","diamante$ + espina$","Diaz Antes","Dije Que No Me Iba a Enamorar","Dile Que Tu Me Quieres Remix (feat. Yandel)","Diles","Dime Cuantas Veces","Dime Si Te Acuerdas","Dispuestos a morir","DONDE QUIERO ESTAR","Dos Días","Duki: Bzrp Music Sessions, Vol. 50/66","Días Lluviosos (with Lenny Tavarez)","Dónde Tas Metio?","Easy Money Baby","El Cielo","El Comienzo","El Madrileño","El Patio","El Plugg Mixtape","El Precio del Dinero","EL ÚLTIMO TOUR DEL MUNDO","Eladio Carrion: Bzrp Music Sessions, Vol. 40/66","Emmanuel","Emociones","en dormir sin Madrid","EN ESTA NOS FUIMOS LEJOS","En La De Ella","En la parte de atrás de un taxi","En To Lao","Esclava","Esos Ojitos","Ester Expósito","Estopa","ESTRELLA","Etapas raras","Eternity","Euromillón","EXPERIMENTO","Extrañándote","Famouz","FARDOS","Felicilandia","FELIZ CUMPLEAÑOS FERXXO TE PIRATEAMOS EL ÁLBUM","FERXXO (VOL 1: M.O.R)","FERXXO 151","FERXXOCALIPSIS","Fiel (Remix)","Flakk Daniel's Lp","Flawless","Flores","Forgive Me","Free Sousa","Fresas con nata (feat. DJ Keru)","Fvck Luv","Fénix","Ganga (Young Kingz Version)","Gangster Original","Gato de callejón (feat. Miguel Campello)","Gelato","GHOSTÉAME","GIVENCHY","Gnosis","Goodbye & Good Riddance","GRIS","Guerrera","Gárgolas Forever","Happy Birthday Flakko","HIGHEST IN THE ROOM","Hijos de la ruina, vol. 2","Hijos de la ruina, vol. 3","Historias de un Capricornio","Holanda","Hombres G (Edición 30 Aniversario)","Hombres y Mujeres","Homerun","I Know","Ibiza","IBIZA","Inocente","INTER SHIBUYA (FERXXO EDITION)","INTER SHIBUYA - LA MAFIA","Inéditos","JACKBOYS","Jugador 9","JÖM","Kawasaki","Keoland","King Flakk","Kiriku (Feat. Rojuu)","KM 33","Kobe En LA","Konbanwa","KUIKI","L'enfant terrible","La Dura Vida del Joven Rapero","LA ISLA LP","La Llevo Al Cielo (Ft. Ñengo Flow)","La Madrugá","La Memoria del Agua","La Ocasión","La Oscuridad","La Placita","La Rompe Corazones","La Soledad Aburre Pero No Traiciona","La Tour Liffee","LA VIDA ES UNA","La Vida Sin Ti","LA ÚLTIMA","LACONE","Las Bratz (Remix)","Las Leyendas Nunca Mueren","Las Pegajosas Aventuras de Sticky M.A.","LAS QUE NO IBAN A SALIR","Lento","LLNM2","Lo mas lejos a tu lado","Lo Mejor de Lo Peor","lo que hay x aquí","Loca","London (feat. InnerCut)","Los Green Lanters","Los Legendarios 001","LOS MARCIANOS Vol.1: Dei V Version","Love And Sex","LowKey","Luciffer","LVEU: VIVE LA TUYA...NO LA MIA","LYKE MIKE","Lágrimas pa otro día","Madura","Malamanera","Malito","Maltratándome","Mami Chula","MANIFESTING 20-05","Manos Rotas","Mantra (feat. Liderj)","Mar de cristal","Maracucho Bueno Muere Chiquito","MAÑANA SERÁ BONITO (BICHOTA SEASON)","Me Acostumbre (feat. Bad Bunny)","Me Mata","Me Muevo Con Dios","Me Odias?","Me Olvidé De Los 2","Me Rehúso","Me tienes","Medicina","Mejor No Nos Vemos","METRO BOOMIN PRESENTS SPIDER-MAN: ACROSS THE SPIDER-VERSE (SOUNDTRACK FROM AND INSPIRED BY THE MOTION PICTURE / DELUXE EDITION)","Mi Cruz","MICRODOSIS","Million Dollar Baby (Ceegeeotcp)","Milo J: Bzrp Music Sessions, Vol. 57/66","Monarca","Money Maker","Moonchies","Moondial","Moonlight922","MOR, No Le Temas a La Oscuridad","Muerte","Mxfix G5","My Beautiful Dark Twisted Fantasy","Más Alcohol","NACER DE NUEVO","nadie sabe lo que va a pasar mañana","NANA","NANANA","Narcotics (with Bryant Myers)","NASTU","Netflixxx","Next Up - S4-E2","Ni 1 Complejo","Night Visions","Niña Bonita","No Estuviste En Lo Malo (REMIX)","No Love","No Me digas Nada","No Me Llores","No Me Preocupa","No Pensarte","NO PIENSO LLAMAR","NO PROMETAS","No Puedo Responder","No Sabe Igual","No Somos Ná (feat. Gigolo y La Exce, Bryant Myers, Alex Rose, Juhn & Amenazzy) [Remix]","No Te Hagas","No Te Quieren Conmigo","Nonstop","Noria","Nos Da igual","Nosotros","Nostálgico","Nota","Nothing Was The Same (Deluxe)","Now Or Never","Nueva Generación","OASIS","Obsessed With You","Octava Maravilla","Odisea","Olvídate","Onirikone","Ontas?","Orígenes","Otro Trago (Remix)","OzuTochi","pa quererte","Pa Ti","PA' LA VUELTA","Pa'l Coche","Pantysito","Paparazzi","Para Mi Ex","PARAÍSO","Pareja Del Año","París","Patato","Pedigrí","Pegao en Youtube","Pensabas","Percocet (Remix)","Piel de Cordero","PIRIBIRI","Planteamiento Erróneo","Platonicos","PLAYA SATURNO","Player Hater","Poca Suerte","POLARIS (Remix)","Polizzia","Poquito Amor","Por Mi y por Todos Mis Compañeros","Por Siempre","Porque Puedo","PORT AU PRINCE","Prada","Pretty Boy, Dirty Boy","Primer Dia de Clases","PRIMERA MUSA","Prometo","Puro","Que Cojones","Que te vaya bien","QUIZÁS SI QUIZÁS NO","Quién es Dei V?","QUIÉN ESTÁ AQUÍ?","Quién Va A Ser Que No Seas Tú","Rain","Real Hasta la Muerte","RealG4Life Vol. 4","Recopilatorio 2 (2013-2018)","Reinsertado","REMIX EXCLUSIVO","René","Resistencia","Respuesta Cero","Rinoplastia","Rock Transgresivo","Rockstar","RÁPIDO","Räikkönen","Saint Laurent","Sakalakalashnikov","SAKURA","Salgo a Buscarte","Saliendo del Planeta","Samurai","Sangre","SATURNO","Sauce Boyz","Sauce Boyz 2","Sauce Boyz Care Package","SAYONARA","Scorpion","SE FUE","SEN2 KBRN VOL. 1","SEN2 KBRN VOL. 2","Sensualidad","Serendipia","Sexflix","Shars 2019","Shars 2020","Shars 2023","She Don't Give a Fo","SHORTY QUE TE VAYA BN <3","Si Me Sobrara el Tiempo","SI PEPE (REMIX)","Si Se da Remix","Si Tu Lo Dejas","Si Tu Novio Te Deja Sola","Sigue Bailandome","Sin alas","Sin Miedo","Single","SIXDO","Sol María","Sol y Luna","Sola","Sola (Remix)","Solo","Solo pienso en ti","Solo pienso en ti (feat. Fernando Costa) [Remix]","SORRY 4 THAT MUCH","Soy Peor","Soñar","Spanish Jigga Freestyle (Live from VEVO NYC, July 18')","SR. SANTOS","Stand By","Sueños","SUPERNOVA","Take Care (Deluxe)","Temporada de Reggaetón 2","The Academy","The Giant","The Goat","The Greatest Hits, Vol. I","THE SCOTTS","Timelezz","Tirititando","Todo Es Mental","Todo lo que pierdo","TQMQA","Traicionera","Trap and Love","Trap Cake, Vol. 1","TrapXficante","Travesuras (Remix)","Trending Remix (with Myke Towers)","TRES CREUS","Triana","Triste Verano","Trouble Deluxe Edition","True Love","Tu Me Enamoraste (Remix)","Tu No Metes Cabra Remix","Tu No Vive Asi (feat. Mambo Kingz & DJ Luian)","TU$$I (with Dei V)","Tuenti (Remix)","Turín 97","Tus Celos","Tuyyo","ULTRA SOLO","Un alumno más","UN DIA (ONE DAY) (Feat. Tainy)","UN PREVIEW","Un Verano Contigo","Un Verano Sin Ti","Una Parte de Mí","UNA ÚLTIMA VEZ","undefined","UTOPIA","Valkirias","Vas a Querer Volver (feat. Neñgo Flow)","Velitas","Veneno (Orquestal)","VENTE CONMIGO","Versus","VICE VERSA","Vicios","Vida","Volando (Remix)","Volvamos a empezar (Deluxe edition)","Voy Después","Vuelve","We Love You Tecca","WHERE SHE GOES","Who Is Israel B.?","Without You","WOW","X 100PRE","X'CLUSIVO (REMIX)","XXX","YaMeFui","YanoaY","ye","Yeezus","Yelo","YHLQMDLG","Yipiyou","Yo Que Sé","Yo Sabía","Yo Te Quiero Pa Mi","Yo, Minoría Absoluta","YOKO","Yonaguni","Zinedine","¿Cual Es Tu Plan?","¿Qué Nos Pasó?","Épico","Ídolo"];
+var TRACKS=[["REMIX EXCLUSIVO","Feid",68],["EL CUARTO DE FERXXO","Feid",67],["EXCXSXS","Feid",69],["California","Feid",68],["TT","Hoke",48],["X19X","Feid",66],["Le Pido a DIOS","Feid",73],["CORONE","Feid",64],["ATEO","Feid",60],["14 De Febrero","Feid",56],["AMOR DE MI VIDA","Feid",68],["TENGO FE","Feid",64],["X20X","Feid",62],["SI TÚ SUPIERAS - Bonus Track","Feid",71],["Ferxxo 100","Feid",76],["Volando - Remix","Mora",81],["Prohibidox","Feid",73],["Si Te La Encuentras Por Ahí","Feid",68],["Normal","Feid",79],["VISTA AL MAR","Quevedo",78],["cómo dormiste?","Rels B",76],["PUNTO G","Quevedo",77],["SIN SEÑAL","Quevedo",71],["MEMORIAS","Mora",75],["No Me digas Nada","Quevedo",62],["CASUALIDAD","Mora",63],["DOMINGO DE BOTE","Mora",66],["CALENTÓN","Mora",61],["COMO HAS ESTAU?","Mora",69],["EN LA ORILLA","Mora",62],["Hola Como Vas","Eladio Carrion",72],["3 Am","Eladio Carrion",75],["Un Coco","Bad Bunny",81],["LA DROGA","Bad Bunny",71],["Un Ratito","Bad Bunny",79],["Andrea","Bad Bunny",81],["Un Verano Sin Ti","Bad Bunny",78],["Agosto","Bad Bunny",77],["Aguacero","Bad Bunny",79],["Moscow Mule","Bad Bunny",85],["Yo No Soy Celoso","Bad Bunny",78],["Otro Atardecer","Bad Bunny",83],["Efecto","Bad Bunny",82],["Tití Me Preguntó","Bad Bunny",90],["120","Bad Bunny",77],["ANTES QUE SE ACABE","Bad Bunny",73],["TE MUDASTE","Bad Bunny",75],["TE DESEO LO MEJOR","Bad Bunny",71],["HACIENDO QUE ME AMAS","Bad Bunny",76],["Como Antes","Bad Bunny",74],["512","Mora",76],["Una Vez","Bad Bunny",78],["Sexo Virtual","Rauw Alejandro",72],["La Old Skul","Rauw Alejandro",78],["Cúrame","Rauw Alejandro",74],["Problemón","Alvaro Diaz",74],["Cosa Guapa","Rauw Alejandro",73],["¿Y Eso?","Rauw Alejandro",68],["Tokyo","JHAYCO",76],["Pensándote","Rauw Alejandro",72],["¿Cuándo Fue?","Rauw Alejandro",58],["Nubes","Rauw Alejandro",62],["MÁS DE UNA VEZ","Rauw Alejandro",59],["Desenfocao'","Rauw Alejandro",79],["Tengo un Pal","Rauw Alejandro",53],["Te Conoci Perriando","Mora",65],["badtrip :(","Mora",60],["Primer Dia de Clases","Mora",64],["PECADO","Mora",66],["ORO ROSADO","Mora",58],["LEJOS DE TI","Mora",52],["LINDOR","Mora",57],["OJOS COLORAU","Mora",56],["7 Lágrimas - Remix","Soge Culebra",68],["Respuesta Cero","Quevedo",59],["Ausente","Tito Flow",47],["NANA","Quevedo",55],["Tu Amor","Eladio Carrion",46],["Sin Ti","Eladio Carrion",51],["Adiós","Eladio Carrion",56],["Mala Mia","Eladio Carrion",54],["Mala Mia 2","Eladio Carrion",48],["Claro Cristal","Eladio Carrion",57],["Discoteca","Eladio Carrion",48],["Mariposas","Eladio Carrion",47],["4 Am","Eladio Carrion",55],["Mala Mía Otra Vez","Eladio Carrion",56],["Ponte Linda","Eladio Carrion",50],["Caras Vemos","Eladio Carrion",57],["QSY","Mora",54],["ROBERT DE NIRO","Mora",61],["TU AMIGO","Mora",54],["PLAYA PRIVADA","Mora",63],["2010","Mora",61],["Babysita </3","Alvaro Diaz",75],["Serotonina","Big Soto",48],["Online ;(","Alvaro Diaz",64],["DIME QUIÉN????","Rauw Alejandro",66],["CORAZÓN DESPEINADO","Rauw Alejandro",68],["Nieve","Feid",56],["Dilema","JHAYCO",59],["Eternamente","JHAYCO",42],["Esta Dejá","JHAYCO",61],["911 - Remix","Sech",74],["Soliá","Bad Bunny",75],["RLNDT","Bad Bunny",68],["Triste","Bryant Myers",2],["ODIO","J Balvin",64],["Solo de Mi","Bad Bunny",71],["LA CANCIÓN","J Balvin",89],["Caro","Bad Bunny",69],["NI BIEN NI MAL","Bad Bunny",70],["Callaita","Bad Bunny",82],["No Me Conoce - Remix","JHAYCO",85],["Vete","Bad Bunny",74],["Otro Trago - Remix","Sech",76],["Infeliz","Arcángel",72],["Ignorantes","Bad Bunny",72],["PORFA","Feid",73],["Diosa","Myke Towers",74],["Si Veo a Tu Mamá","Bad Bunny",82],["Si Se Da - Remix","Myke Towers",79],["Adicto","Tainy",83],["Dime Si Te Acuerdas","Bad Bunny",72],["Que Malo","Bad Bunny",75],["Bichiyal","Bad Bunny",76],["MALDITA POBREZA","Bad Bunny",64],["EL MUNDO ES MÍO","Bad Bunny",64],["YO VISTO ASÍ","Bad Bunny",68],["BOOKER T","Bad Bunny",77],["Flores en Anónimo","Eladio Carrion",66],["Todo o Nada","Eladio Carrion",65],["23 Preguntas","Anuel AA",74],["Conexión","Foreign Teck",65],["Salgo a Buscarte","Jon Z",58],["¿Qué Nos Pasó?","Anuel AA",80],["QUE HABILIDAD","Mora",64],["MODELITO","Mora",73],["BLACKOUT","Mora",53],["Pensabas","Mora",68],["Castigo","Feid",64],["PLAYA DEL INGLÉS","Quevedo",75],["Piel de Cordero","Quevedo",71],["YANKEE","Quevedo",65],["XQ Te Pones Así","Feid",62],["Lo Siento BB:/","Tainy",1],["Tuyo","Mora",80],["Aguante","Feid",64],["Belixe","Feid",63],["EL PADRINO","Feid",61],["CHORRITO PA LAS ANIMAS","Feid",78],["WANDA","Quevedo",71],["8 DIAX","Feid",61],["RÁPIDO","Mora",68],["El Cielo","Sky Rompiendo",74],["FANTASMA | AVC","Tainy",1],["PASIEMPRE","Tainy",1],["MOJABI GHOST","Tainy",5],["Dios #1","Cruzzi",52],["Practice","Cruzzi",57],["ABAMA Jr. Suite","Cruzzi",55],["Me Muevo Con Dios","Cruzzi",56],["TURBO // Epifanía","Cruzzi",54],["FAXXXxxx","Cruzzi",50],["s3_e07_theboondocks_dvdrip.mpeg","Cruzzi",52],["Ja Morant","Cruzzi",53],["G WAGON","Cruzzi",58],["Close friends ☆","Cruzzi",53],["Movezz en silencio","Cruzzi",64],["Fabiola","Cruzzi",52],["Folelé","Cruzzi",56],["Te Enamoraste de un G","Cruzzi",58],["RE-UP","Cruzzi",49],["BABI BOI","Cruzzi",52],["No te lo niego, ma dolío","DELLAFUENTE",51],["1€ cada vez","Cruzzi",49],["Retro 11s","Cruzzi",58],["Cangrinaje","Cruzzi",62],["Sangre y Fe","Cruzzi",56],["LUISAViAROMA","Cruzzi",49],["PA' LA VUELTA","Eladio Carrion",46],["En To Lao","Haze",63],["Holanda","JHAYCO",69],["POLARIS - Remix","SAIKO",67],["A Escondidas","$kyhook",66],["Consentia","DELLAFUENTE",62],["Te Como la Cara","DELLAFUENTE",58],["13/18","DELLAFUENTE",59],["Qué más da","FERNANDOCOSTA",38],["Báilame la mirada","FERNANDOCOSTA",40],["Rolas","Hard GZ",49],["Gusanos de seda","FERNANDOCOSTA",49],["Cowboys","FERNANDOCOSTA",40],["Dinamo","FERNANDOCOSTA",46],["Por la calle abajo","FERNANDOCOSTA",43],["Saint Laurent","Delaossa",46],["Veneno","DELLAFUENTE",47],["Siempre Preguntando","DELLAFUENTE",57],["Love","Hard GZ",61],["Flores Pa Tu Pelo","DELLAFUENTE",57],["Poquito Amor","DELLAFUENTE",47],["Chico Malo","Aissa",37],["Flores","Pepe y Vizio",55],["Veneno - Orquestal","Delaossa",54],["Veneno","Delaossa",65],["TKM","Sticky M.A.",51],["Tus Ojos","Sticky M.A.",46],["Diablo - Remix","Sticky M.A.",51],["Bajo la Lluvia","Sticky M.A.",43],["*Luna Roja*","Sticky M.A.",41],["Normal (Feat. Polimá Westcoast)","Sticky M.A.",40],["Ending (Mágico)","Sticky M.A.",48],["No Sé Qué Coño Me Has Hecho PT1 (Techo)","Sticky M.A.",36],["No Sé Qué Coño Me Has Hecho PT2 (Cuervo)","Sticky M.A.",31],["que putas","Feid",67],["Llori Pari","Alvaro Diaz",74],["Me Extraña","JHAYCO",60],["Mi Vicio","JHAYCO",57],["El Último Baile (Mia 5)","Alvaro Diaz",64],["Ropa Interior","JHAYCO",52],["Dale Como Es","JHAYCO",47],["Los Rompediskoteca","JHAYCO",51],["Nos Matamos","JHAYCO",55],["Quemando Calorías","Feid",67],["ESCALOFRÍOS","Mora",72],["1% - Remix","Papi Sousa",59],["DAME","Quevedo",69],["LA INOCENTE","Mora",80],["ÉRAMOS DOS","Quevedo",59],["YOKO","Alvaro Diaz",69],["1%","Papi Sousa",45],["Quizás, Tal Vez","Eladio Carrion",61],["Cuevita","Eladio Carrion",52],["Padre Tiempo","Eladio Carrion",58],["Triste Verano","Eladio Carrion",62],["¿Qué Carajos Quieres Tú Ahora?","Eladio Carrion",56],["Volando","Mora",69],["Desaparecer","Mora",65],["CU U U U UX","Feid",58],["Si Me Sobrara el Tiempo","Duki",62],["lo que hay x aquí","Rels B",76],["NEA","Feid",64],["pa quererte","Rels B",72],["CHIMBITA","Feid",65],["Mxfix G5","Feid",51],["Lady Mi Amor","Feid",61],["La Buena Fai","Feid",58],["No Te Quiero Perder","Alvaro Diaz",65],["Traicionera","Myke Towers",61],["LVCC","Myke Towers",71],["Parcerita","Myke Towers",65],["Otro","Myke Towers",62],["Hechizo","Myke Towers",66],["Girl","Myke Towers",80],["Piensan","Myke Towers",77],["La Playa","Myke Towers",69],["Porno","Rich Music LTD",73],["La Forma en Que Me Miras","Super Yei",75],["Darte Remix","Alex Rose",11],["Vas a Querer Volver","Jon Z",1],["Costear","JHAYCO",60],["Inocente","Myke Towers",70],["Tú","Myke Towers",71],["Darte","Alex Rose",7],["Percocet - Remix","Alex Rose",2],["La Curiosidad","Jay Wheeler",82],["Relación Rota","Myke Towers",71],["VOODOO","Myke Towers",63],["MI DROGA","Myke Towers",53],["EQUIX","Myke Towers",54],["AGUARDIENTE","Myke Towers",57],["Mami Chula","JHAYCO",59],["Cuerpecito","JHAYCO",52],["SUPERNOVA","SAIKO",59],["Arena y Sal","Omar Montes",60],["EXTRA EXTRA","Myke Towers",47],["UNA ÚLTIMA VEZ","Soge Culebra",38],["MÍRENME AHORA","Myke Towers",70],["SR DE LOS CIELOS","Myke Towers",61],["BURBERRY","Myke Towers",60],["Los Bo","JHAYCO",61],["RONCARME","Myke Towers",48],["BALAS LOCAS","Myke Towers",43],["PRIMER MELÓN","Myke Towers",53],["Kobe En LA 2.0","JHAYCO",51],["Ele Uve","Eladio Carrion",50],["JOVEN LEYENDA","Myke Towers",61],["PFA","Myke Towers",59],["Tata","Eladio Carrion",53],["Ele Uve - Remix","Eladio Carrion",51],["JUGADOR FRANQUICIA","Myke Towers",63],["CUANDO ME VEN","Myke Towers",55],["PIN PIN","Myke Towers",59],["Eladio Carrion: Bzrp Music Sessions, Vol. 40/66","Bizarrap",69],["Mbappe","Eladio Carrion",73],["DE NOVELA","Myke Towers",53],["NIVELES","Myke Towers",51],["AJEDRÉZ","Myke Towers",51],["Mcgregor","Anuel AA",66],["La Placita","Delaossa",58],["SORRY PAPI","Bad Bunny",72],["La Santa","Bad Bunny",81],["Otra Noche en Miami","Bad Bunny",82],["Safaera","Bad Bunny",82],["La Difícil","Bad Bunny",75],["Pero Ya No","Bad Bunny",69],["A Mí","Rels B",82],["UN PESO","J Balvin",80],["Si Estuviésemos Juntos","Bad Bunny",81],["Amorfoda","Bad Bunny",77],["TRELLAS","Bad Bunny",64],["Soy Peor","Bad Bunny",76],["No Te Hagas","Jory Boy",80],["Me Mata","Bad Bunny",76],["Netflixxx","Brytiago",77],["Diles","Bad Bunny",87],["Pa Ti","Bad Bunny",76],["Tu Me Enamoraste - Remix","Lary Over",32],["0 Sentimientos (Remix)","Jon Z",2],["La Ocasión","DJ Luian",79],["Si Tu Novio Te Deja Sola","J Balvin",81],["Cuatro Babys","Maluma",79],["Borro Cassette","Maluma",87],["Tu No Vive Asi","Arcángel",81],["Punto G - (Remix)","Brytiago",70],["Me Acostumbre","Arcángel",73],["Tu No Metes Cabra - Remix","Bad Bunny",69],["47 - Remix","Anuel AA",2],["Krippy Kush","Farruko",67],["Yeezy","Anuel AA",71],["A Tu Merced","Bad Bunny",78],["Dos Mil 16","Bad Bunny",79],["CÓMO SE SIENTE - Remix","JHAYCO",80],["Me Fui de Vacaciones","Bad Bunny",76],["Enséñame a Bailar","Bad Bunny",80],["Ojitos Lindos","Bad Bunny",86],["Tarot","Bad Bunny",80],["La Corriente","Bad Bunny",78],["Después de la Playa","Bad Bunny",77],["Me Porto Bonito","Bad Bunny",84],["El Apagón","Bad Bunny",78],["Neverita","Bad Bunny",82],["Dile a El","Rauw Alejandro",79],["Al Mismo Tiempo","Rauw Alejandro",67],["Extasy","Myke Towers",74],["Explícito","Myke Towers",66],["Party","Bad Bunny",81],["Nos Vamos a Comer el Mundo","Juancho Marqués",44],["Química","Juancho Marqués",44],["Luna Negra","Beltran",36],["Mira Pa Otro Lao","Juancho Marqués",34],["En Privao","Juancho Marqués",40],["Me Gustas Natural","Eladio Carrion",73],["Me Rehúso","Danny Ocean",80],["Dembow","Danny Ocean",77],["Sola (Remix)","Anuel AA",83],["Me Olvidé De Los 2","Rels B",48],["La Última Canción","Rels B",74],["Párteme La Cara","C. Tangana",65],["Bien:(","C. Tangana",54],["Nunca Estoy","C. Tangana",68],["Una Cumbia Triste","Rels B",57],["Lágrimas De Cocodrilo","Rels B",52],["Mejor No Nos Vemos","Rels B",71],["Dime Cuantas Veces","Micro TDH",68],["Tú Me Dejaste De Querer","C. Tangana",72],["Ingobernable","C. Tangana",69],["LA NOCHE DE ANOCHE","Bad Bunny",77],["DÁKITI","Bad Bunny",81],["Yonaguni","Bad Bunny",82],["Fiel","Los Legendarios",69],["AM Remix","Nio Garcia",72],["Fiel - Remix","Wisin",68],["Sal y Perrea","Sech",65],["Travesuras - Remix","Nio Garcia",64],["Christian Dior","JHAYCO",56],["Combo la L","Beny Jr",54],["Me Quieres Ver?","Beny Jr",61],["Mariachi","Beny Jr",59],["Kawasaki","Beny Jr",49],["Obsessed With You","Central Cee",60],["FERXXO 151","Feid",69],["Especial","Eladio Carrion",55],["MEDIA LUNA","Mora",67],["PASAJERO","Mora",65],["PÓLVORA","Mora",57],["DONDE SE APRENDE A QUERER?","Mora",72],["REINA","Mora",69],["FANTASÍAS","Mora",59],["EL CHACAL","Mora",58],["LAGUNA","Mora",59],["LOKITA","Mora",55],["PIDE","Mora",61],["UN DESEO","Mora",67],["DIAMONDS","Mora",64],["CÓRCEGA","Mora",62],["MAREA","Mora",56],["AYER Y HOY","Mora",62],["34 Amor y Mafia","JC Reyes",68],["No Puedo Responder","Cano",53],["Las Bratz (Remix)","Aissa",60],["Mi Nena Remix","Maikel Delacalle",40],["Tuenti - Remix","Raul Clyde",59],["MUÑECA","Quevedo",60],["CUÉNTALE","Quevedo",61],["LISBOA","Quevedo",65],["ME FALTA ALGO","Quevedo",62],["DONDE QUIERO ESTAR","Quevedo",58],["LUCES AZULES","Quevedo",62],["AHORA QUÉ","Quevedo",68],["Si la Calle Llama","Eladio Carrion",55],["APA","Mora",66],["El Hokage","Eladio Carrion",60],["Si La Calle Llama - Remix","Eladio Carrion",67],["Betty","Eladio Carrion",54],["Hugo","Eladio Carrion",60],["Gladiador","Eladio Carrion",55],["LACONE","Polimá Westcoast",66],["OG Black","Alvaro Diaz",65],["Close Friends","Alvaro Diaz",59],["Promesa","Alex Gargolas",63],["Spanish Jigga Freestyle - Live from VEVO NYC, July 18'","C. Tangana",51],["Siempre Quise Todo","C. Tangana",46],["Na de Na","C. Tangana",42],["Demasiao Tarde","C. Tangana",45],["Sangre","C. Tangana",38],["Pop Ur Pussy","C. Tangana",43],["Espabilao","C. Tangana",40],["Pa Que Brille","C. Tangana",56],["No Te Pegas","C. Tangana",43],["Llorando en la Limo","C. Tangana",63],["Yelo","C. Tangana",53],["YanoaY","Sticky M.A.",29],["Diablo","Sticky M.A.",41],["SuboX3","Sticky M.A.",36],["Humo y Alcohol - Feat. Jerv.AGZ, C.Tangana & Steve Lean","Sticky M.A.",37],["Malito","Sticky M.A.",35],["0's","Sticky M.A.",40],["Intoxicao","C. Tangana",55],["Octava Maravilla","DELLAFUENTE",48],["París","DELLAFUENTE",55],["3: 45","Rels B",68],["Por Siempre","Rels B",56],["Como Antes","Rels B",68],["La Prisión","Rels B",68],["Sin Miedo","Rels B",48],["Un Verano En Mallorca","Rels B",61],["SHORTY QUE TE VAYA BN <3","Rels B",70],["No Sabe Igual","Rels B",57],["Nota","Eladio Carrion",61],["Baila Más","Rels B",71],["Tienes el Don","Rels B",71],["Diles","Rels B",68],["Buenos Genes","Rels B",71],["Reina de Pikas","Rels B",68],["Flakk's Plan","Rels B",55],["Es Mejor","Rels B",61],["Euromillón","Rels B",56],["Loca","Rels B",60],["No Me Preocupa","Rels B",48],["I Know","Rels B",53],["Re-Member","Rels B",56],["Mama & Prometida","Rels B",56],["Skit - Kings Never Die","Rels B",43],["Al Carajo","Rels B",49],["Winner","Rels B",48],["Word Up","Rels B",43],["Money Over Bitches","Rels B",50],["Palm Tree","Rels B",52],["Hood Girl","Rels B",60],["Low Cost","Rels B",56],["King Flakk","Rels B",54],["Sinner","Rels B",51],["Money Maker","Rels B",42],["Blue","Rels B",46],["Stay","Rels B",45],["Big Plan$$$$","Rels B",46],["Mr. Internacional","Rels B",46],["Dime Que No","Rels B",48],["Don't Tell My Mama","Rels B",45],["Nueva Generación","Rels B",35],["Agassi","Rels B",47],["Skit - Tipo Educado","Rels B",44],["Really On","Rels B",51],["Borracho en el Salón","Rels B",49],["Fiesta en Keli","Rels B",49],["Cuéntaselo a Otro","Rels B",58],["Si Me Muero","Rels B",52],["Forgive Me","Rels B",40],["SI NO TE VEO","Rels B",60],["SIN MIRAR LAS SEÑALES","Rels B",71],["ORGULLO","Rels B",56],["LA LATINA","Rels B",52],["QUÉDATE, TE QUIERO","Rels B",54],["Lejos de Tí","Rels B",68],["Vamos a Mirarnos","Rels B",68],["CANCIÓN CON YANDEL","Yandel",72],["BYE ME FUI","Bad Bunny",66],["Adictiva","Daddy Yankee",73],["Asesina - Remix","Brytiago",1],["Animal","Eladio Carrion",66],["Huh?","Eladio Carrion",55],["Toretto","Eladio Carrion",49],["No Somos Ná - Remix","Trap Capos",52],["Progreso","Eladio Carrion",53],["Kobe En LA","JHAYCO",60],["Secreto","Bryant Myers",47],["Codeine Crazy - Spanish Remix","Ele A El Dominio",2],["SI PEPE (REMIX)","Ankhal",3],["Kemba Walker","Eladio Carrion",69],["5 Star","Eladio Carrion",54],["25/8","Bad Bunny",76],["Está Cabrón Ser Yo","Bad Bunny",72],["Hablamos Mañana","Bad Bunny",70],["Puesto Pa' Guerrial","Bad Bunny",63],["RONCA FREESTYLE","Bad Bunny",60],["Ganga - Young Kingz Version","Myke Towers",57],["Ronca","Myke Towers",57],["Jóvenes Millonarios","Eladio Carrion",60],["North Carolina","Anuel AA",64],["Última Canción","Anuel AA",60],["MIB","Myke Towers",66],["Encima De Mi","Rauw Alejandro",63],["Ley Seca","JHAYCO",78],["EXPERIMENTO","Myke Towers",69],["Dile (Homenaje)","JHAYCO",67],["ALMAS GEMELAS","Myke Towers",73],["Súbelo","Anuel AA",65],["En Mi Cuarto","JHAYCO",62],["YaMeFui","Bizarrap",62],["Desesperados","Rauw Alejandro",82],["Cayó La Noche","La Pantera",69],["VACAXIONES","Feid",62],["Nostálgico","Rvssian",75],["2/Catorce","Rauw Alejandro",71],["algo así (remix)","paopao",62],["COSAS QUE NO TE DIJE","SAIKO",80],["Hielo","Eladio Carrion",58],["Sin Frenos","Eladio Carrion",65],["Imaginaste","JHAYCO",70],["Coco Chanel","Eladio Carrion",76],["Ansiedades","Mora",59],["6PM EN MALLORCA","Eladio Carrion",50],["Hombres y Mujeres","Gordo",61],["Corazón Roto - Remix","Brray",65],["Niña Bonita","Feid",62],["CLASSY 101","Feid",71],["CELOS","Myke Towers",54],["VENTE CONMIGO","Feid",53],["LALA","Myke Towers",83],["Columbia","Quevedo",85],["BABY HELLO","Rauw Alejandro",69],["WHERE SHE GOES","Bad Bunny",77],["Piensa en Mí","Sticky M.A.",53],["Poli M.A.","Sticky M.A.",40],["Dentro","$kyhook",34],["Solo","Sticky M.A.",46],["Dragón","Sticky M.A.",38],["Marcas","Sticky M.A.",31],["Sweet - Feat. Tekilas","Sticky M.A.",32],["Cruz","Sticky M.A.",30],["Shooters","Sticky M.A.",43],["Ya No","Sticky M.A.",40],["No Vas a Joderme","Sticky M.A.",29],["Yamakasi","Sticky M.A.",27],["Prada","Sticky M.A.",34],["Rockestar","Sticky M.A.",35],["Extendo","Sticky M.A.",30],["Haribo","Sticky M.A.",30],["Meliodas","Sticky M.A.",28],["Voices","Sticky M.A.",34],["Control","Sticky M.A.",30],["2XP (Feat. Leïti Sene)","Sticky M.A.",42],["Gore","Sticky M.A.",34],["Guts & Griffith (Feat. Rojuu)","Sticky M.A.",44],["Kasei","Sticky M.A.",36],["Brujería","LEÏTI",35],["Kiriku","Sticky M.A.",36],["Gyarados","Albany",1],["Mami Dónde Estás?","Sticky M.A.",35],["Tom Ford","Sticky M.A.",44],["Atrás","Sticky M.A.",35],["Opening (Cielo)","Sticky M.A.",27],["Quién es Dei V?","Dei V",2],["SICKO MODE","Travis Scott",86],["goosebumps","Travis Scott",87],["HIGHEST IN THE ROOM","Travis Scott",84],["OUT WEST","JACKBOYS",78],["BABY OTAKU","Pablito Pesadilla",61],["ULTRA SOLO","Polimá Westcoast",69],["El Amante","Nicky Jam",79],["La Rompe Corazones","Daddy Yankee",74],["Dile Que Tu Me Quieres - Remix","Ozuna",45],["Se Preparó","Ozuna",85],["Sensualidad","Bad Bunny",76],["El Farsante","Ozuna",84],["Explícale","Yandel",75],["Voy Después","Amenazzy",63],["Belfast","Juancho Marqués",47],["London","Juancho Marqués",44],["Berlín","Juancho Marqués",43],["Ojitos Aguaos","Cruzzi",59],["Por Nosotros","Delaossa",39],["Me Mudé A Madrid","Delaossa",42],["Berlanga","Delaossa",43],["Turín 97","Delaossa",38],["Lento","FERNANDOCOSTA",41],["La Recomellía","DELLAFUENTE",36],["Libertad y Salud","DELLAFUENTE",33],["Yalo Yale","DELLAFUENTE",33],["Nubes","DELLAFUENTE",36],["Pa Que No Te Duermas","DELLAFUENTE",54],["Palante y Patrás","DELLAFUENTE",33],["L'enfant terrible","Ayax y Prok",40],["Devuélveme a mi chica","Hombres G",82],["Rain","Trueno",63],["Rain II","Trueno",63],["Superstars","Kidd Keo",62],["Miss U","Kidd Keo",54],["Moon Talk","Kidd Keo",59],["VAMONOS","Kidd Keo",58],["LIL BIT","Kidd Keo",49],["GHOSTÉAME","Cruzzi",53],["Como vas?","Kidd Keo",62],["Fvck Luv","Duki",63],["BUTTERFLY EFFECT","Travis Scott",82],["Buenas","Quevedo",66],["BORRACHO Y LOCO","Yandel",49],["Eva Longoria","Ozuna",58],["FEEL ME??","Trueno",69],["God's Plan","Drake",88],["Champagne Poetry","Drake",73],["UN PREVIEW","Bad Bunny",69],["Feliz Cumpleaños Ferxxo","Feid",79],["De Tanto Chimbiar","Feid",1],["TUS LÁGRIMAS","Mora",67],["Hey Mor","Ozuna",76],["Yandel 150","Yandel",75],["La Pasamos CXBRXN","Feid",61],["XX","Feid",59],["Bajo El Sol","Myke Towers",58],["Narcotics","Dei V",2],["EL NENE","Anuel AA",68],["RoCKSTAR 2.0","Duki",59],["NO PIENSO LLAMAR","Soge Culebra",55],["FERXXO 30","Feid",64],["No Estuviste En Lo Malo - REMIX","Morad",8],["No Estuviste En Lo Malo","Morad",12],["Mi Error","Eladio Carrion",60],["Paz Mental","Eladio Carrion",59],["Esa Cruz","Anuel AA",73],["Que Cojones","Eladio Carrion",57],["AL CAPONE","Eladio Carrion",52],["Suelta","Jay Wheeler",64],["No Pensarte","Myke Towers",67],["PERRO NEGRO","Bad Bunny",83],["Asesina","Brytiago",77],["Quiere Beber","Anuel AA",77],["Hipócrita","Anuel AA",75],["Bonita","J Balvin",79],["Madura","Cosculluela",79],["105 F Remix","KEVVO",71],["Velitas","Darell",75],["Hola - Remix","Dalex",80],["Mírame - Remix","Nio Garcia",71],["Vuelve","Daddy Yankee",78],["QUE PRETENDES","J Balvin",82],["Otro Trago","Sech",74],["Mi Vecinita","Plan B",2],["Fanática Sensual","Plan B",3],["Candy","Plan B",5],["MONACO","Bad Bunny",84],["HIBIKI","Bad Bunny",72],["NADIE SABE","Bad Bunny",75],["Mar de cristal","Soge Culebra",38],["Corazón en llamas","Soge Culebra",39],["Sin alas","Soge Culebra",46],["Todo lo que pierdo","Soge Culebra",45],["Desátame","Soge Culebra",39],["Maltratándome","Soge Culebra",33],["No Te Deseo el Mal","Eladio Carrion",63],["un x100to","Grupo Frontera",7],["FINA","Bad Bunny",76],["NO PROMETAS","Jannell",34],["UN DIA (ONE DAY) (Feat. Tainy)","J Balvin",72],["Fair Trade","Drake",82],["Girls Want Girls","Drake",78],["Knife Talk","Drake",76],["Way 2 Sexy","Drake",75],["In The Bible","Drake",67],["No Friends In The Industry","Drake",72],["TSU","Drake",75],["Sigues Con El","Arcángel",71],["Estamos Bien","Bad Bunny",72],["Hasta Que Dios Diga","Anuel AA",82],["<3","Bad Bunny",72],["Ponte Pa' Mi","Rauw Alejandro",73],["Sigue Bailandome","Yannc",77],["¿Cual Es Tu Plan?","Bad Bunny",72],["Aventura","Lunay",73],["Reggaetonera","Anuel AA",64],["B11","Rvssian",63],["GIVENCHY","Duki",64],["Ahora y Siempre","Quevedo",69],["Si Quieren Frontear","Duki",57],["Duki: Bzrp Music Sessions, Vol. 50/66","Bizarrap",65],["She Don't Give a Fo","Duki",74],["Rockstar","Duki",68],["No Me Llores","Duki",64],["Toosie Slide","Drake",74],["THE SCOTTS","THE SCOTTS",72],["HIGHEST IN THE ROOM - REMIX","Travis Scott",61],["Dama de la guadaña","Ayax y Prok",39],["Ese cosquilleo","Ayax y Prok",47],["Zinedine","Ayax y Prok",50],["Bukowski","Ayax y Prok",50],["Narcolepsia","FERNANDOCOSTA",50],["Danger","FERNANDOCOSTA",46],["Chacho","Dollar Selmouni",51],["Carretera","Natos y Waor",54],["Bicho raro","Natos y Waor",57],["Caminaré","Natos y Waor",54],["Pal Pulmón","Nikone",55],["Luzbel","Arce",2],["Ayer","Arce",1],["Polizzia","Ayax y Prok",37],["Cinderella","Ayax y Prok",45],["Piratas","Natos y Waor",56],["A veces se me pasa, a veces paso","Ayax y Prok",44],["Sakalakalashnikov","Ayax y Prok",35],["Generación perdida","Natos y Waor",50],["Gato de callejón","Natos y Waor",49],["Cuando No Estás Tú","Denom",43],["Sudores fríos","Natos y Waor",59],["Nosotros","Natos y Waor",54],["Pa que lo gocen","FERNANDOCOSTA",54],["A la tumba","Natos y Waor",53],["Cicatrices","Natos y Waor",63],["Shorty","FERNANDOCOSTA",60],["Y la Felicidad Qué","Canserbero",4],["NANANA","Camin",41],["OBVIO","Myke Towers",51],["LA FALDA","Myke Towers",79],["COSMETICOS","Myke Towers",55],["CARTERA & TACOS","Myke Towers",40],["OTRO ROUND","Myke Towers",44],["RITUAL","Myke Towers",60],["EMRATA","Myke Towers",57],["ESENCIA","Myke Towers",54],["LA CAPI","Myke Towers",65],["TE CONOZCO","Myke Towers",46],["RDC","Myke Towers",52],["ESA NENA","Myke Towers",40],["NOVATO","Myke Towers",44],["PELIGRO","Myke Towers",39],["FIVE GUYS","Myke Towers",45],["DEDICANDOME","Myke Towers",68],["AMOR","Myke Towers",38],["DISCO SUBTERRANEA","Myke Towers",48],["HOROSCOPO","Myke Towers",46],["EN EL CARRO","Myke Towers",47],["ALOHA","Myke Towers",44],["LA RONDA","Myke Towers",40],["QUIZÁS SI QUIZÁS NO","Alvaro Diaz",53],["Como Camarón","Estopa",72],["Por la Raja de Tu Falda","Estopa",68],["No Love","Anuel AA",76],["Shars 2020","Al Safir",63],["Shars 2019","Al Safir",61],["Yo Que Sé","Mayo 214",34],["Quién Va A Ser Que No Seas Tú","Mayo 214",30],["Ready Pa Morir","Yung Beef",59],["808","Al Safir",56],["Jugador 9","Soto Asa",57],["Malamanera","FERNANDOCOSTA",58],["Welcome","Nikone",54],["Solo pienso en ti","Denom",48],["El Patio","Pepe y Vizio",68],["Solo pienso en ti - Remix","Denom",50],["Shars 2023","Al Safir",56],["Pound 4 Pound","Al Safir",42],["Ódiame","SAIKO",60],["Polaris","SAIKO",50],["Quédate","SAIKO",54],["BB ;(","SAIKO",68],["Tus Celos","Camin",56],["PIRIBIRI","JC Reyes",56],["A 300","JC Reyes",64],["Sol y Luna","Duki",55],["Trending Remix","Dei V",2],["SEDA","Bad Bunny",71],["Pedigrí","Arce",57],["Valkirias","Al Safir",58],["ALAKRAN","Feid",71],["50 PALOS","Feid",64],["LA VUELTA","Feid",62],["CUAL ES ESA","Feid",68],["LUNA","Feid",86],["INTERLUDE","Feid",52],["ESQUIRLA","Feid",61],["DESQUITE","Feid",61],["YO AK","Feid",64],["Manos Rotas","DELLAFUENTE",72],["Andando","Morad",7],["Estopa","Morad",5],["Lonely","Akon",84],["FUMETEO - Remix","Feid",59],["Alejarme de Ti","Eladio Carrion",55],["True Love","Carrion GodBle$$",73],["Sola","Delaossa",54],["Olvídate","Kidd Keo",63],["Olympique","Hoke",55],["Lo Pues Intentar","Cruzzi",59],["Dispuestos a morir","Natos y Waor",57],["Pastillitas","Yung Beef",50],["Intro","Yung Beef",51],["Guns N Roses","Yung Beef",43],["No Love","Al Safir",51],["Smartphone","Soto Asa",59],["Intro","Cecilio G.",50],["TQMQA","Eladio Carrion",50],["René","Residente",68],["Pensando en Ti","Canserbero",5],["Tal Vez","Paulo Londra",81],["Maquiavélico","Canserbero",7],["Nena Maldición","Paulo Londra",80],["Jeremías 17-5","Canserbero",6],["Demasiadas Mujeres","C. Tangana",75],["Contando Lunares","Don Patricio",69],["Por Eso Vine","Paulo Londra",73],["Solo Pienso En Ti","Paulo Londra",68],["Forever Alone","Paulo Londra",69],["Planteamiento Erróneo","Quevedo",50],["Noria","Quevedo",52],["GRIS","Quevedo",59],["No Te Quieren Conmigo","Gaby Music",73],["Lucid Dreams","Juice WRLD",85],["SAD!","XXXTENTACION",82],["Moonlight","XXXTENTACION",86],["Ransom","Lil Tecca",83],["Fuck Love","XXXTENTACION",83],["STARGAZING","Travis Scott",76],["YOSEMITE","Travis Scott",76],["NO BYSTANDERS","Travis Scott",72],["CAN'T SAY","Travis Scott",80],["ASTROTHUNDER","Travis Scott",77],["5% TINT","Travis Scott",74],["NC-17","Travis Scott",65],["Brigantes","Prok",57],["CHULA","JC Reyes",55],["Relación Secreta","JC Reyes",58],["Cómplices","JC Reyes",60],["Te Pienso","JC Reyes",55],["Next Up - S4-E2, Pt. 1","JBEE",2],["Bendecido","Eladio Carrion",55],["La Canción Feliz Del Disco","Eladio Carrion",62],["Sonrisa","Eladio Carrion",51],["Sigo Enamorau'","Eladio Carrion",58],["Tu Ritmo","Eladio Carrion",62],["Hey Lil Mama","Eladio Carrion",68],["Tranquila Baby","Eladio Carrion",50],["Tanta Droga","Eladio Carrion",54],["El Malo","Eladio Carrion",55],["Fé, Cojones y Paciencia","Eladio Carrion",55],["Todo Lit","Eladio Carrion",54],["That mother***** Eladio (Skit)","Eladio Carrion",36],["Mencionar","Eladio Carrion",51],["RKO","Eladio Carrion",54],["Luchas Mentales","Eladio Carrion",53],["Mama's Boy","Eladio Carrion",52],["Barbie de extrarradio","Melendi",68],["M.A.I","Milo j",80],["No soy Eterno","Bizarrap",76],["Milo J: Bzrp Music Sessions, Vol. 57/66","Bizarrap",74],["CARNET","Caleb Calloway",46],["Antidepresivos","SAIKO",57],["GATITA GANGSTER","KAROL G",67],["Si Tu Lo Dejas","Rvssian",72],["LA ÚLTIMA","Quevedo",62],["Ni 1 Complejo","Rels B",53],["Enchochado de Ti","Don Patricio",53],["Guerrera","DELLAFUENTE",58],["Cuando Me Miras","C. Tangana",59],["Blanco y Negro","Nikone",47],["Benicàssim","Juancho Marqués",43],["Ibiza","Juancho Marqués",46],["Bambino","Recycled J",42],["Ontas?","C. Tangana",52],["Yyanosé","Israel B",43],["Dejavu","JC Reyes",54],["Aunque Digan Que Yo","Recycled J",40],["Poca Suerte","Funzo & Baby Loud",47],["Huella","Arce",44],["Pegajosa","Israel B",39],["Wifi","Arce",55],["Dile","Arce",53],["Single","Dei V",1],["solo x ti","Pol Granch",52],["En la parte de atrás de un taxi","Al Safir",47],["Vidas Que Se Van","Denom",48],["Calavera no chilla","Natos y Waor",53],["Etapas raras","FERNANDOCOSTA",47],["Reina","FERNANDOCOSTA",38],["Räikkönen","Natos y Waor",39],["Pecados","Natos y Waor",49],["Speed","Natos y Waor",46],["Una Parte de Mí","Denom",40],["Se Compone de Amor","Nikone",46],["Avisos Parentales","FERNANDOCOSTA",36],["TKM","Arce",54],["Dime que sí","Natos y Waor",49],["Cholo","Arce",54],["Ármame de Ganas","Nikone",37],["Uno de Esos Días","Denom",32],["Flawless","Natos y Waor",36],["Alfa y omega","Natos y Waor",41],["Monfrero","FERNANDOCOSTA",38],["Más Alcohol","Natos y Waor",55],["Mi Ex","Myke Towers",46],["Bandido","Myke Towers",52],["FARDOS","JC Reyes",68],["Santa","JC Reyes",44],["Hacerte Mía","JC Reyes",45],["Savanah","JC Reyes",54],["Hermano mío","Camin",42],["Me tienes","Cano",35],["Paparazzi","Cano",40],["Video Porno","JC Reyes",40],["Imaginándome","JC Reyes",44],["Ester Expósito","Dani Martín",49],["Anti Social Cool Kid","Beny Jr",50],["Aruba Bay","Beny Jr",61],["Desilusionado","Beny Jr",53],["Ajena - Part 2","Beny Jr",53],["Estación Espacial","Beny Jr",50],["Luna llena","Beny Jr",69],["Dime si tú me quieres ver? - Part 2","Beny Jr",62],["Carta en blanco","Beny Jr",59],["Cereza de certeza","Beny Jr",59],["Jack sin Sally","Beny Jr",52],["Kensington date","Beny Jr",52],["TrankiBoy","Beny Jr",59],["SMS","Beny Jr",56],["A Lo Mejor","DELLAFUENTE",44],["El Color del Dolor","DELLAFUENTE",52],["Tuyyo","DELLAFUENTE",46],["Demasiao","DELLAFUENTE",48],["Miénteme","DELLAFUENTE",40],["No Me Olvides","La Mafia del Amor",47],["Furthest Thing","Drake",64],["Atrevido","Trueno",61],["Runaway","Kanye West",87],["Yo Sabía","Rauw Alejandro",53],["Días Lluviosos","Juhn",62],["Memoria Rota","Arcángel",48],["Ojitos","Bryant Myers",56],["Fresas con nata","Ayax y Prok",49],["La Llevo Al Cielo (Ft. Ñengo Flow)","Chris Jedi",76],["Pantysito","Alejo",69],["En La De Ella","JHAYCO",66],["La Jumpa","Arcángel",75],["Gato de Noche","Ñengo Flow",67],["PANTIES Y BRASIERES","Rauw Alejandro",65],["3 de Abril","Anuel AA",62],["La vereda de la puerta de atrás","Extremoduro",71],["So payaso","Extremoduro",67],["Puta","Extremoduro",62],["La casa por el tejado","Fito y Fitipaldis",68],["Jesucristo García","Extremoduro",63],["A fuego","Extremoduro",58],["Jesucristo García - Versión 2004","Extremoduro",53],["Diabólica","Cris MJ",63],["X'CLUSIVO - REMIX","Gonzy",3],["CRUSH","Sky Rompiendo",69],["PERREO LENTO","Chris Jedi",60],["La Vida Sin Ti","Rels B",60],["Mamichula - con Nicki Nicole","Trueno",76],["Five O","Hoke",47],["Santo","Hoke",43],["Medallones","Hoke",51],["Chorbo Real","Hoke",47],["Ojo de Halcón","Hoke",50],["Automático","Hoke",45],["Desamparados","Hoke",50],["No Puedo Vivir Sin Ti","El Canto Del Loco",59],["Jjjj","Hoke",54],["Nos Da igual","KG970",45],["1 de Enero, Puntacana","Rels B",53],["caída del cielo <3","Rels B",60],["Detrás del DJ","Rels B",56],["Rapeadita LOVE","Rels B",55],["como un velero (interludio)","Rels B",47],["Pretty GIRL","Rels B",57],["Un Desperdicio","Rels B",70],["FORO SOL","Rels B",47],["se apaga // me apago","Rels B",58],["OCEAN PIANO )))))","Rels B",51],["El último del contrato","Rels B",50],["a new star (2 0 2 4)","Rels B",64],["3 CAÍDAS","SAIKO",50],["LUNA","SAIKO",54],["BOREAL","SAIKO",46],["HEY BB","SAIKO",49],["YO LO SOÑÉ","SAIKO",53],["COMO SUENAN LAS ESTRELLAS","SAIKO",55],["COMETA HALLEY","SAIKO",53],["NÚMERO TELEFÓNICO","SAIKO",52],["LA RIJANA","SAIKO",45],["ESKELETO","SAIKO",59],["BADGYAL","SAIKO",70],["FINALES DE AGOSTO","SAIKO",57],["NANA DEL HILO ROJO","SAIKO",49],["ÁNGEL DE LA GUARDA (PÓSTUMO)","SAIKO",45],["Extrañándote","vf7",48],["El Bolero","Yami Safdie",75],["Brickell","Feid",73],["Fecha","Feid",60],["No Digas Na","Feid",60],["Heavyweight","Eladio Carrion",54],["Don KBRN Freestyle","Eladio Carrion",47],["Código G","Eladio Carrion",46],["Henny Mood","Eladio Carrion",45],["Susanoo","Eladio Carrion",47],["Pareja Del Año","Sebastian Yatra",73],["TE VI EN MIS PESADILLAS","Alvaro Diaz",64],["KAWA","Alvaro Diaz",58],["GATITAS SANDUNGUERAS - VOL.1","Alvaro Diaz",69],["PLN","Alvaro Diaz",65],["FATAL FANTASSY","Alvaro Diaz",63],["LENTITO","Alvaro Diaz",63],["1000CANCIONES","Alvaro Diaz",70],["BYAK","Alvaro Diaz",65],["SIN PODERES","Alvaro Diaz",68],["MAMI 100PRE SABE (INTERLUDE)","Alvaro Diaz",72],["EN PR NO HACE FRÍO","Alvaro Diaz",64],["A MI NOMBRE","Alvaro Diaz",59],["QUIÉN TE QUIERE COMO EL NENE","Alvaro Diaz",71],["MAJIN BUU","Alvaro Diaz",55],["RAMONA FLOWERS","Alvaro Diaz",70],["FUNERAL","Alvaro Diaz",60],["GOLDEN GUN","Alvaro Diaz",57],["NO LLORES SI ME VOY","Alvaro Diaz",60],["Ganas Sobran","Bryant Myers",66],["Sur y Norte","Ñengo Flow",63],["Mi Error - Remix","Eladio Carrion",58],["Pégate - Remix","Mora",56],["Cuando Sera","Mora",60],["SORRY 4 THAT MUCH","Feid",71],["ROTONDA","Alejo",48],["Malbec","Duki",66],["Bound 2","Kanye West",84],["Violent Crimes","Kanye West",82],["Ghost Town","Kanye West",83],["Devil In A New Dress","Kanye West",82],["TU CUERPO ME LLAMA","Ovy On The Drums",61],["Saturno","Pablo Alborán",78],["Un violinista en tu tejado","Melendi",60],["Demons","Imagine Dragons",86],["FE!N","Travis Scott",85],["3 PECADOS DESPUES…","Milo j",74],["Nonstop","Quevedo",52],["Caramelo","Lucho RK",58],["AIAIAI","Lucho RK",55],["Esos Ojitos","Lucho RK",56],["IBIZA","Soge Culebra",56],["UN AÑITO MÁS","Lucho RK",51],["BIG CHECKS","Lucho RK",53],["La otra de Juacko","Lucho RK",50],["Cosquilleo","Lucho RK",51],["Manley","Lucho RK",63],["AQUÍ ESTOY","Lucho RK",61],["Celine","Ghost Killer Track",67],["KASSANDRA","Quevedo",69],["DURO","Quevedo",58],["IGUALES","Quevedo",64],["GRAN VÍA","Quevedo",75],["CHAPIADORA.COM","Quevedo",67],["POR ATRÁS","Quevedo",65],["14 FEBREROS","Quevedo",60],["LA 125","Quevedo",57],["HALO","Quevedo",69],["MR. MOONDIAL","Quevedo",69],["QUE ASCO DE TODO","Quevedo",54],["NOEMÚ","Quevedo",59],["SHIBATTO","Quevedo",65],["LOS DÍAS CONTADOS","Quevedo",61],["EL ESTRIBILLO","Quevedo",58],["AMANECIÓ","Quevedo",67],["TE FALLÉ","Quevedo",60],["BUENAS NOCHES","Quevedo",68],["All Girls Are The Same","Juice WRLD",84],["STAR","JC Reyes",63],["COMUNA 3","JC Reyes",59],["Conexión","Cano",55],["RUGER","JC Reyes",54],["1 ENTERO","JC Reyes",44],["2xLL","JC Reyes",60],["NUEVAYoL","Bad Bunny",91],["VOY A LLeVARTE PA PR","Bad Bunny",87],["BAILE INoLVIDABLE","Bad Bunny",92],["PERFuMITO NUEVO","Bad Bunny",80],["WELTiTA","Bad Bunny",82],["VeLDÁ","Bad Bunny",88],["EL CLúB","Bad Bunny",79],["KETU TeCRÉ","Bad Bunny",79],["BOKeTE","Bad Bunny",79],["KLOuFRENS","Bad Bunny",85],["TURiSTA","Bad Bunny",79],["CAFé CON RON","Bad Bunny",83],["PIToRRO DE COCO","Bad Bunny",76],["LO QUE LE PASÓ A HAWAii","Bad Bunny",77],["EoO","Bad Bunny",92],["DtMF","Bad Bunny",94],["LA MuDANZA","Bad Bunny",80],["Soñar","Morad",15],["SE FUE","Moncho Chavea",1],["DESEO","JC Reyes",62],["CONTAR","JC Reyes",46],["TOKYO","JC Reyes",46],["ASI","JC Reyes",49],["NINFO","JC Reyes",66],["MY SHORTY","JC Reyes",44],["A NADIE","JC Reyes",47],["1GR","JC Reyes",55],["REMEDIO","JC Reyes",68],["MUEVE ESE CULO","JC Reyes",59],["FLIPA","JC Reyes",68],["CELOSA","JC Reyes",62],["LOVE TO THE CITY","JC Reyes",39],["rockstar","Post Malone",84],["Gastar","Eladio Carrion",46],["UNA NOTi","Omar Courtz",78],["KUIKI","OMAY",58],["Rinoplastia","New Boix",28],["Un Gran Sueño","Delaossa",42],["2 The Sky","Delaossa",54],["Rey","Delaossa",47],["Si Tu Supieras","Delaossa",53],["La Barra Del Bar","Delaossa",47],["Vulnerable","Delaossa",52],["Bling Bling","Delaossa",51],["Elíseos","Delaossa",51],["Ángel","Delaossa",46],["Cuánto Falta","Delaossa",56],["Demonios De Blanco","Delaossa",53],["Mariposas Rojas","Delaossa",56],["Limón Y Sal","Delaossa",54],["Nueva Season","Delaossa",55],["Still Luvin","Delaossa",70],["Estrella","Delaossa",53],["Otro Amanecer","Delaossa",45],["Ojalá","C. Tangana",45],["Infrarrojo / Ultravioleta","Hoke",56],["13 de Agosto","Juancho Marqués",25],["Marvins Room","Drake",83],["Mr Silencio","Beny Jr",59],["Chicago Freestyle","Drake",79],["Mary Jane","Rels B",69],["Cuenta Conmigo","Cruzzi",59]];
+var TOP10={"Feid":[["LUNA",86,null],["Normal",79,null],["Feliz Cumpleaños Ferxxo",79,null],["CHORRITO PA LAS ANIMAS",78,null],["Ferxxo 100",76,null],["Le Pido a DIOS",73,null],["Prohibidox",73,null],["PORFA",73,null],["Brickell",73,null],["SI TÚ SUPIERAS - Bonus Track",71,null]],"Mora":[["Volando - Remix",81,993895151],["Tuyo",80,589521460],["LA INOCENTE",80,1084765370],["512",76,672499759],["MEMORIAS",75,532676428],["MODELITO",73,353664254],["ESCALOFRÍOS",72,287576769],["DONDE SE APRENDE A QUERER?",72,336354394],["COMO HAS ESTAU?",69,237532895],["Volando",69,87741878]],"Quevedo":[["Columbia",85,1269734574],["VISTA AL MAR",78,750520303],["PUNTO G",77,798165357],["PLAYA DEL INGLÉS",75,511147102],["GRAN VÍA",75,194583983],["SIN SEÑAL",71,384186348],["Piel de Cordero",71,200866263],["WANDA",71,411940311],["DAME",69,165518600],["Ahora y Siempre",69,271866992]],"Eladio Carrion":[["Coco Chanel",76,641528174],["3 Am",75,430482351],["Mbappe",73,320171406],["Me Gustas Natural",73,409001311],["Hola Como Vas",72,346180167],["Kemba Walker",69,495863534],["Hey Lil Mama",68,167868222],["Si La Calle Llama - Remix",67,263547786],["Flores en Anónimo",66,157357022],["Animal",66,79903730]],"Bad Bunny":[["DtMF",94,2295636500],["BAILE INoLVIDABLE",92,1879832658],["EoO",92,1428620742],["NUEVAYoL",91,1601133116],["Tití Me Preguntó",90,2460878471],["VeLDÁ",88,1062203106],["Diles",87,1543674062],["VOY A LLeVARTE PA PR",87,1132974992],["Ojitos Lindos",86,2091419000],["Moscow Mule",85,1738882988]],"Rauw Alejandro":[["Desesperados",82,1558484276],["Desenfocao'",79,507298506],["Dile a El",79,524134676],["La Old Skul",78,531702178],["Cúrame",74,894743907],["Cosa Guapa",73,308858913],["Ponte Pa' Mi",73,344274275],["Sexo Virtual",72,403838519],["Pensándote",72,231034123],["2/Catorce",71,664008101]],"Alvaro Diaz":[["Babysita </3",75,109740317],["Problemón",74,504912002],["Llori Pari",74,249825921],["MAMI 100PRE SABE (INTERLUDE)",72,107276572],["QUIÉN TE QUIERE COMO EL NENE",71,62675571],["1000CANCIONES",70,105781706],["RAMONA FLOWERS",70,68033804],["YOKO",69,100445064],["GATITAS SANDUNGUERAS - VOL.1",69,218231770],["SIN PODERES",68,94126855]],"JHAYCO":[["No Me Conoce - Remix",85,null],["CÓMO SE SIENTE - Remix",80,null],["Ley Seca",78,null],["Tokyo",76,null],["Imaginaste",70,null],["Holanda",69,null],["Dile (Homenaje)",67,null],["En La De Ella",66,null],["En Mi Cuarto",62,null],["Esta Dejá",61,null]],"Myke Towers":[["LALA",83,1476843528],["Girl",80,557219261],["Si Se Da - Remix",79,705274675],["LA FALDA",79,823424387],["Piensan",77,605396087],["Diosa",74,580537768],["Extasy",74,248472840],["ALMAS GEMELAS",73,424038647],["LVCC",71,156128700],["Tú",71,297782701]],"Anuel AA":[["Sola (Remix)",83,1122741779],["Hasta Que Dios Diga",82,1007470012],["¿Qué Nos Pasó?",80,404510054],["Quiere Beber",77,577715770],["No Love",76,186090553],["Hipócrita",75,515645605],["23 Preguntas",74,275958847],["Esa Cruz",73,179033840],["Yeezy",71,220205073],["EL NENE",68,null]],"Cruzzi":[["Movezz en silencio",64,61113189],["Cangrinaje",62,41749799],["Ojitos Aguaos",59,35730305],["Lo Pues Intentar",59,34272913],["Cuenta Conmigo",59,20695065],["G WAGON",58,15553820],["Te Enamoraste de un G",58,18342220],["Retro 11s",58,20099493],["Practice",57,20960054],["Me Muevo Con Dios",56,12470398]],"DELLAFUENTE":[["Manos Rotas",72,231654403],["Consentia",62,69691724],["13/18",59,43612273],["Te Como la Cara",58,39129492],["Guerrera",58,101212934],["Siempre Preguntando",57,13066709],["Flores Pa Tu Pelo",57,50207578],["París",55,54039237],["Pa Que No Te Duermas",54,29539030],["El Color del Dolor",52,9979312]],"SAIKO":[["COSAS QUE NO TE DIJE",80,462137751],["BADGYAL",70,224239919],["BB ;(",68,84279200],["POLARIS - Remix",67,358185756],["Ódiame",60,48765321],["SUPERNOVA",59,186262358],["ESKELETO",59,88901415],["Antidepresivos",57,73609365],["FINALES DE AGOSTO",57,15537404],["COMO SUENAN LAS ESTRELLAS",55,31115869]],"FERNANDOCOSTA":[["Shorty",60,41545271],["Malamanera",58,58849656],["Pa que lo gocen",54,46607122],["Narcolepsia",50,36052362],["Gusanos de seda",49,15190440],["Etapas raras",47,null],["Dinamo",46,14423312],["Danger",46,18552138],["Por la calle abajo",43,11339412],["Lento",41,null]],"Delaossa":[["Still Luvin",70,157338157],["Veneno",65,133034993],["La Placita",58,62896286],["Cuánto Falta",56,9284448],["Mariposas Rojas",56,9221540],["Nueva Season",55,13134929],["Veneno - Orquestal",54,null],["Sola",54,19857071],["2 The Sky",54,9759792],["Limón Y Sal",54,7819318]],"Sticky M.A.":[["Piensa en Mí",53,30025279],["TKM",51,11636813],["Diablo - Remix",51,16217074],["Ending (Mágico)",48,10561159],["Tus Ojos",46,10237457],["Solo",46,5807109],["Guts & Griffith (Feat. Rojuu)",44,7817322],["Tom Ford",44,5111744],["Bajo la Lluvia",43,6437077],["Shooters",43,6367559]],"C. Tangana":[["Demasiadas Mujeres",75,556628259],["Tú Me Dejaste De Querer",72,541839897],["Ingobernable",69,252161433],["Nunca Estoy",68,205476085],["Párteme La Cara",65,156062531],["Llorando en la Limo",63,156273198],["Cuando Me Miras",59,47812029],["Pa Que Brille",56,23457485],["Intoxicao",55,27953743],["Bien:(",54,null]],"JC Reyes":[["34 Amor y Mafia",68,185898868],["FARDOS",68,126797155],["REMEDIO",68,115997557],["FLIPA",68,113035101],["NINFO",66,128374475],["A 300",64,126311483],["STAR",63,63879720],["DESEO",62,49323567],["CELOSA",62,69257220],["Cómplices",60,39184480]],"Travis Scott":[["goosebumps",87,3290029893],["SICKO MODE",86,2721962481],["FE!N",85,1723178166],["HIGHEST IN THE ROOM",84,2396019794],["BUTTERFLY EFFECT",82,2008319091],["CAN'T SAY",80,926550798],["ASTROTHUNDER",77,610418316],["STARGAZING",76,911082685],["YOSEMITE",76,854428934],["5% TINT",74,704099396]],"Drake":[["God's Plan",88,3253788212],["Marvins Room",83,869571714],["Fair Trade",82,1208430193],["Chicago Freestyle",79,1045306881],["Girls Want Girls",78,672596154],["Knife Talk",76,946318736],["Way 2 Sexy",75,699817074],["TSU",75,null],["Toosie Slide",74,1256771916],["Champagne Poetry",73,null]],"Natos y Waor":[["Cicatrices",63,130179663],["Sudores fríos",59,70355496],["Bicho raro",57,46830169],["Dispuestos a morir",57,72802571],["Piratas",56,49171162],["Más Alcohol",55,29827526],["Carretera",54,39063525],["Caminaré",54,33155993],["Nosotros",54,31089559],["A la tumba",53,27579108]]};
+var MAXF3=6;
+function alnum(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+function variantes(t){
+  var v={},sp=t.replace(/[\(\[].*?[\)\]]/g,' ');
+  v[alnum(t)]=1;v[alnum(sp)]=1;v[alnum(sp.split('|')[0])]=1;v[alnum(sp.split(' - ')[0])]=1;delete v[''];return v;
+}
+function coincide(guess,title){var a=variantes(guess),b=variantes(title);for(var k in a)if(b[k])return true;return false;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function diaN(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,9))/864e5);}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function leer(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function copiar(texto,stEl,preEl){
+  function manual(){preEl.textContent=texto;preEl.hidden=false;}
+  try{navigator.clipboard.writeText(texto).then(function(){stEl.textContent='Resultado copiado.';},manual);}catch(e){manual();}
+}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h;}
+
+
+/* ===== JUEGO DE HUECOS (álbum por posición y top 10) ===== */
+function huecos(o){
+  var st={},box=$(o.body);
+  function count(){return Object.keys(st.found).length;}
+  function over(){return count()===st.p.items.length||st.fallos>=o.maxF||st.rendido;}
+  function save(){if(st.daily)guardar(st.key,{id:st.p.id,found:st.found,fallos:st.fallos,rendido:st.rendido});}
+  function start(daily){
+    var day=diaN(),p=o.pick(daily,day);
+    st={p:p,daily:daily,day:day,found:{},fallos:0,rendido:false,msg:'',key:o.prefix+day};
+    if(daily){var s=leer(st.key);if(s&&s.id===p.id){st.found=s.found||{};st.fallos=s.fallos||0;st.rendido=!!s.rendido;}}
+    draw();
+  }
+  function draw(){
+    var n=st.p.items.length,fin=over(),html='<p class="info">'+esc(st.p.head)+'</p><ul class="slots">';
+    st.p.items.forEach(function(t,i){
+      var extra=o.extra?o.extra(st.p,i):'';
+      if(st.found[i])html+='<li class="ok"><b>'+(i+1)+'</b><span>'+esc(t)+extra+'</span></li>';
+      else if(fin)html+='<li class="miss"><b>'+(i+1)+'</b><span>'+esc(t)+extra+'</span></li>';
+      else html+='<li><b>'+(i+1)+'</b><span class="pt">'+esc(t.replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\S/g,'•'))+'</span></li>';
+    });
+    html+='</ul>';
+    if(!fin){
+      html+='<div class="ent"><input type="text" autocomplete="off" aria-label="Nombre de la canción" placeholder="Escribe una canción"><button type="button" class="probar">Probar</button></div>';
+      html+='<p class="info msg">'+esc(st.msg||'')+'</p><p class="hint">Aciertos: '+count()+'/'+n+' · Fallos: '+st.fallos+'/'+o.maxF+'</p>';
+      html+='<div class="acc"><button class="sec rend">Rendirme</button></div>';
+    }else{
+      var win=count()===n;
+      html+='<p class="info res">'+(win?'¡Completo! '+n+'/'+n+' con '+st.fallos+' fallos.':'Has acertado '+count()+' de '+n+'. Las que faltan están en gris.')+'</p>';
+      html+='<div class="acc"><button class="sh">Copiar resultado</button><button class="sec nx">Otro</button></div><pre hidden></pre>';
+    }
+    box.innerHTML=html;
+    if(!fin){
+      var inp=box.querySelector('input'),go=function(){tryIt(inp.value)};
+      box.querySelector('.probar').onclick=go;
+      inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go();}};
+      box.querySelector('.rend').onclick=function(){st.rendido=true;save();draw();fin2();};
+      box.querySelector('input').focus();
+    }else{
+      box.querySelector('.sh').onclick=function(){
+        copiar('FlowRoom '+o.share+(st.daily?' #'+(st.day+1):'')+' '+count()+'/'+n+' ('+st.fallos+' fallos)',box.querySelector('.res'),box.querySelector('pre'));
+      };
+      box.querySelector('.nx').onclick=function(){start(false)};
+    }
+  }
+  function tryIt(txt){
+    if(!alnum(txt))return;
+    var hit=-1;
+    st.p.items.forEach(function(t,i){if(hit<0&&coincide(txt,t))hit=i;});
+    if(hit>=0&&st.found[hit])st.msg='Esa ya la tenías.';
+    else if(hit>=0){st.found[hit]=1;st.msg='¡Correcto! Es la número '+(hit+1)+'.';}
+    else{st.fallos++;st.msg='Esa no está.';}
+    save();draw();if(over())fin2();
+  }
+  function fin2(){var n=st.p.items.length,w=count()===n;FR.fin(o.body.slice(1,3),w,st.daily,w?'Completo con '+st.fallos+' fallos.':'Has acertado '+count()+' de '+n+'.');}
+  return{start:start};
+}
+
+/* Juego 2: álbum por posición (orden real verificado) */
+var j2=huecos({body:'#g2body',maxF:10,prefix:'pu-g2-',share:'Álbum',
+  pick:function(daily,day){
+    var i=daily?((day*13)%ORDEN.length+ORDEN.length)%ORDEN.length:Math.floor(Math.random()*ORDEN.length),a=ORDEN[i];
+    return{id:i,head:a.titulo+' — '+a.artista+(a.anio?' ('+a.anio+')':'')+' · '+a.canciones.length+' canciones',items:a.canciones.map(function(c){return c[0]})};
+  }});
+
+/* Juego 5: top 10 del artista (por popularidad de Spotify) */
+var ARTS5=Object.keys(TOP10).sort();
+var j5=huecos({body:'#g5body',maxF:8,prefix:'pu-g5-',share:'Top10',
+  pick:function(daily,day){
+    var i=daily?((day*5)%ARTS5.length+ARTS5.length)%ARTS5.length:Math.floor(Math.random()*ARTS5.length),a=ARTS5[i],l=TOP10[a];
+    return{id:i,head:'Las 10 canciones más populares de '+a+', de la 1 a la 10',items:l.map(function(c){return c[0]}),pops:l.map(function(c){return c[2]})};
+  },
+  extra:function(p,i){return p.pops[i]?' · '+fmt(p.pops[i]):'';}});
+
+/* ===== JUEGO 3: ÁLBUM POR COLABORACIONES ===== */
+var g3={},FOTOS={};
+function iniciales(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();}
+/* Fotos: solo las de Wikimedia Commons con licencia libre. Se comprueba la licencia de cada archivo y se muestra su crédito.
+   Si no hay una foto válida, se usa un círculo de color con las iniciales. */
+var CRED={};
+var MUSICA=/singer|rapper|musician|producer|songwriter|disc jockey|\bDJ\b|band|duo|cantante|rapero|músico|productor|compositor|grupo|dúo|trap|reggaet/i;
+var LICOK=/^(cc0|public domain|pd[- ]|cc[- ]by(?!-nc)(?!-nd)|attribution)/i;
+function sinTags(s){return String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}
+function fotoInfo(nombre){
+  if(FOTOS[nombre])return FOTOS[nombre];
+  FOTOS[nombre]=(async function(){
+    var langs=['en','es'];
+    for(var i=0;i<langs.length;i++){
+      try{
+        var r=await fetch('https://'+langs[i]+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(nombre.replace(/ /g,'_'))+'?redirect=true');
+        if(!r.ok)continue;
+        var d=await r.json();
+        if(d.type!=='standard'||!MUSICA.test((d.description||'')+' '+(d.extract||'').slice(0,300)))continue;
+        var src=(d.thumbnail&&d.thumbnail.source)||'',orig=(d.originalimage&&d.originalimage.source)||src;
+        if(!src||!/\/wikipedia\/commons\//.test(orig))continue;
+        var fichero=decodeURIComponent(orig.split('/').pop());
+        var c=await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata%7Curl&format=json&origin=*&titles='+encodeURIComponent('File:'+fichero));
+        var cj=await c.json(),pg=cj.query&&cj.query.pages,pag=pg&&pg[Object.keys(pg)[0]],ii=pag&&pag.imageinfo&&pag.imageinfo[0];
+        if(!ii)continue;
+        var m=ii.extmetadata||{},lic=sinTags(m.LicenseShortName&&m.LicenseShortName.value),autor=sinTags(m.Artist&&m.Artist.value);
+        if(!LICOK.test(lic))continue;
+        var libre=/^(cc0|public domain|pd)/i.test(lic);
+        if(!libre&&!autor)continue;
+        var enlace=ii.descriptionurl||'';
+        if(enlace.indexOf('https://commons.wikimedia.org/')!==0)continue;
+        return{src:src,autor:autor||'dominio público',lic:lic,enlace:enlace};
+      }catch(e){}
+    }
+    return null;
+  })();
+  return FOTOS[nombre];
+}
+function pintarCreditos(){
+  var ul=$('#credl'),ks=Object.keys(CRED);
+  $('#creditos').hidden=!ks.length;
+  ul.innerHTML=ks.map(function(n){var c=CRED[n];return'<li>'+esc(n)+': foto de '+esc(c.autor)+', '+esc(c.lic)+', <a href="'+esc(c.enlace)+'" target="_blank" rel="noopener">Wikimedia Commons</a></li>';}).join('');
+}
+function colorDe(n){return'hsl('+(Math.abs(hash(n))%360)+',45%,38%)';}
+function cargarFotos(root){
+  [].forEach.call(root.querySelectorAll('.av[data-n]'),function(el){
+    var n=el.getAttribute('data-n');
+    fotoInfo(n).then(function(info){
+      if(!info)return;
+      var im=new Image();im.alt='';im.title='Foto: '+info.autor+', '+info.lic;
+      im.onload=function(){el.textContent='';el.appendChild(im);CRED[n]=info;pintarCreditos();};
+      im.src=info.src;
+    });
+  });
+}
+function g3start(daily){
+  var day=diaN(),pick=daily?((day*7)%ALB3.length+ALB3.length)%ALB3.length:Math.floor(Math.random()*ALB3.length);
+  g3={al:ALB3[pick],idx:pick,daily:daily,day:day,fails:[],won:false,key:'pu-g3-'+day};
+  g3.colabs=g3.al.c.slice().sort(function(x,y){return hash(x+g3.al.t)-hash(y+g3.al.t)});
+  if(daily){var s=leer(g3.key);if(s&&s.idx===pick){g3.fails=s.fails||[];g3.won=!!s.won;}}
+  g3draw();
+}
+function g3over(){return g3.won||g3.fails.length>=MAXF3;}
+function g3save(){if(g3.daily)guardar(g3.key,{idx:g3.idx,fails:g3.fails,won:g3.won});}
+function g3draw(){
+  var a=g3.al,f=g3.fails.length,over=g3over(),total=g3.colabs.length;
+  var vis=over?total:Math.min(total,f),html='';
+  if(!over&&vis===0)html+='<p class="dis">Todavía no hay pistas. Haz tu primer intento: cada fallo revela un invitado del álbum.</p>';
+  html+='<div class="arts">'+g3.colabs.slice(0,vis).map(function(n){
+    return'<div class="art"><span class="av" data-n="'+esc(n)+'">'+esc(iniciales(n))+'</span><b>'+esc(n)+'</b></div>';
+  }).join('')+'</div>';
+  if(!over&&vis>0&&vis<total)html+='<p class="hint">Quedan '+(total-vis)+' invitados por descubrir.</p>';
+  if(over)html+='<p class="hint">'+esc(a.a)+' · '+a.y+'</p>';
+  if(g3.fails.length)html+='<ul class="fails">'+g3.fails.map(function(x){return'<li>✗ '+esc(x)+'</li>'}).join('')+'</ul>';
+  if(!over){
+    html+='<div class="ent" id="g3f"><input id="g3in" list="g3dl" type="text" autocomplete="off" aria-label="Nombre del álbum" placeholder="Nombre del álbum"><button type="button" id="g3go">Probar</button></div>';
+    html+='<datalist id="g3dl">'+TITULOS.map(function(x){return'<option value="'+esc(x)+'">'}).join('')+'</datalist>';
+    html+='<p id="g3st" class="info">Intentos: '+f+'/'+MAXF3+'</p>';
+  }else{
+    html+='<p class="info">'+(g3.won?'¡Acertaste! Era '+esc(a.t)+'.':'Esta vez no. Era '+esc(a.t)+' de '+esc(a.a)+'.')+'</p>';
+    html+='<div class="acc"><button id="g3sh">Copiar resultado</button><button class="sec" id="g3nx">Otro álbum</button></div><pre id="g3out" hidden></pre>';
+  }
+  $('#g3body').innerHTML=html;
+  cargarFotos($('#g3body'));
+  if(!over){var gi=$('#g3in'),gg=function(){g3try(gi.value)};$('#g3go').onclick=gg;gi.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();gg();}};gi.focus();}
+  else{
+    $('#g3sh').onclick=function(){copiar('FlowRoom Colabs'+(g3.daily?' #'+(g3.day+1):'')+' '+(g3.won?(g3.fails.length+1):'X')+'/'+MAXF3,$('#g3body').querySelector('.info:last-of-type')||$('#g3body'),$('#g3out'));};
+    $('#g3nx').onclick=function(){g3start(false)};
+  }
+}
+function g3try(txt){
+  if(!alnum(txt))return;
+  if(coincide(txt,g3.al.t))g3.won=true;else g3.fails.push(txt.trim());
+  g3save();g3draw();if(g3over())FR.fin('g3',g3.won,g3.daily,g3.won?'Era '+g3.al.t+'.':'Era '+g3.al.t+' de '+g3.al.a+'.');
+}
+
+/* ===== JUEGO 4: MÁS O MENOS POPULAR ===== */
+var g4={};
+var POOL4=[["Volando - Remix","Mora",993895151],["Tuyo","Mora",589521460],["LA INOCENTE","Mora",1084765370],["512","Mora",672499759],["MEMORIAS","Mora",532676428],["MODELITO","Mora",353664254],["ESCALOFRÍOS","Mora",287576769],["DONDE SE APRENDE A QUERER?","Mora",336354394],["COMO HAS ESTAU?","Mora",237532895],["Volando","Mora",87741878],["Columbia","Quevedo",1269734574],["VISTA AL MAR","Quevedo",750520303],["PUNTO G","Quevedo",798165357],["PLAYA DEL INGLÉS","Quevedo",511147102],["GRAN VÍA","Quevedo",194583983],["SIN SEÑAL","Quevedo",384186348],["Piel de Cordero","Quevedo",200866263],["WANDA","Quevedo",411940311],["DAME","Quevedo",165518600],["Ahora y Siempre","Quevedo",271866992],["Coco Chanel","Eladio Carrion",641528174],["3 Am","Eladio Carrion",430482351],["Mbappe","Eladio Carrion",320171406],["Me Gustas Natural","Eladio Carrion",409001311],["Hola Como Vas","Eladio Carrion",346180167],["Kemba Walker","Eladio Carrion",495863534],["Hey Lil Mama","Eladio Carrion",167868222],["Si La Calle Llama - Remix","Eladio Carrion",263547786],["Flores en Anónimo","Eladio Carrion",157357022],["Animal","Eladio Carrion",79903730],["DtMF","Bad Bunny",2295636500],["BAILE INoLVIDABLE","Bad Bunny",1879832658],["EoO","Bad Bunny",1428620742],["NUEVAYoL","Bad Bunny",1601133116],["Tití Me Preguntó","Bad Bunny",2460878471],["VeLDÁ","Bad Bunny",1062203106],["Diles","Bad Bunny",1543674062],["VOY A LLeVARTE PA PR","Bad Bunny",1132974992],["Ojitos Lindos","Bad Bunny",2091419000],["Moscow Mule","Bad Bunny",1738882988],["Desesperados","Rauw Alejandro",1558484276],["Desenfocao'","Rauw Alejandro",507298506],["Dile a El","Rauw Alejandro",524134676],["La Old Skul","Rauw Alejandro",531702178],["Cúrame","Rauw Alejandro",894743907],["Cosa Guapa","Rauw Alejandro",308858913],["Ponte Pa' Mi","Rauw Alejandro",344274275],["Sexo Virtual","Rauw Alejandro",403838519],["Pensándote","Rauw Alejandro",231034123],["2/Catorce","Rauw Alejandro",664008101],["Babysita </3","Alvaro Diaz",109740317],["Problemón","Alvaro Diaz",504912002],["Llori Pari","Alvaro Diaz",249825921],["MAMI 100PRE SABE (INTERLUDE)","Alvaro Diaz",107276572],["QUIÉN TE QUIERE COMO EL NENE","Alvaro Diaz",62675571],["1000CANCIONES","Alvaro Diaz",105781706],["RAMONA FLOWERS","Alvaro Diaz",68033804],["YOKO","Alvaro Diaz",100445064],["GATITAS SANDUNGUERAS - VOL.1","Alvaro Diaz",218231770],["SIN PODERES","Alvaro Diaz",94126855],["LALA","Myke Towers",1476843528],["Girl","Myke Towers",557219261],["Si Se Da - Remix","Myke Towers",705274675],["LA FALDA","Myke Towers",823424387],["Piensan","Myke Towers",605396087],["Diosa","Myke Towers",580537768],["Extasy","Myke Towers",248472840],["ALMAS GEMELAS","Myke Towers",424038647],["LVCC","Myke Towers",156128700],["Tú","Myke Towers",297782701],["Sola (Remix)","Anuel AA",1122741779],["Hasta Que Dios Diga","Anuel AA",1007470012],["¿Qué Nos Pasó?","Anuel AA",404510054],["Quiere Beber","Anuel AA",577715770],["No Love","Anuel AA",186090553],["Hipócrita","Anuel AA",515645605],["23 Preguntas","Anuel AA",275958847],["Esa Cruz","Anuel AA",179033840],["Yeezy","Anuel AA",220205073],["Movezz en silencio","Cruzzi",61113189],["Cangrinaje","Cruzzi",41749799],["Ojitos Aguaos","Cruzzi",35730305],["Lo Pues Intentar","Cruzzi",34272913],["Cuenta Conmigo","Cruzzi",20695065],["G WAGON","Cruzzi",15553820],["Te Enamoraste de un G","Cruzzi",18342220],["Retro 11s","Cruzzi",20099493],["Practice","Cruzzi",20960054],["Me Muevo Con Dios","Cruzzi",12470398],["Manos Rotas","DELLAFUENTE",231654403],["Consentia","DELLAFUENTE",69691724],["13/18","DELLAFUENTE",43612273],["Te Como la Cara","DELLAFUENTE",39129492],["Guerrera","DELLAFUENTE",101212934],["Siempre Preguntando","DELLAFUENTE",13066709],["Flores Pa Tu Pelo","DELLAFUENTE",50207578],["París","DELLAFUENTE",54039237],["Pa Que No Te Duermas","DELLAFUENTE",29539030],["El Color del Dolor","DELLAFUENTE",9979312],["COSAS QUE NO TE DIJE","SAIKO",462137751],["BADGYAL","SAIKO",224239919],["BB ;(","SAIKO",84279200],["POLARIS - Remix","SAIKO",358185756],["Ódiame","SAIKO",48765321],["SUPERNOVA","SAIKO",186262358],["ESKELETO","SAIKO",88901415],["Antidepresivos","SAIKO",73609365],["FINALES DE AGOSTO","SAIKO",15537404],["COMO SUENAN LAS ESTRELLAS","SAIKO",31115869],["Shorty","FERNANDOCOSTA",41545271],["Malamanera","FERNANDOCOSTA",58849656],["Pa que lo gocen","FERNANDOCOSTA",46607122],["Narcolepsia","FERNANDOCOSTA",36052362],["Gusanos de seda","FERNANDOCOSTA",15190440],["Dinamo","FERNANDOCOSTA",14423312],["Danger","FERNANDOCOSTA",18552138],["Por la calle abajo","FERNANDOCOSTA",11339412],["Still Luvin","Delaossa",157338157],["Veneno","Delaossa",133034993],["La Placita","Delaossa",62896286],["Cuánto Falta","Delaossa",9284448],["Mariposas Rojas","Delaossa",9221540],["Nueva Season","Delaossa",13134929],["Sola","Delaossa",19857071],["2 The Sky","Delaossa",9759792],["Limón Y Sal","Delaossa",7819318],["Piensa en Mí","Sticky M.A.",30025279],["TKM","Sticky M.A.",11636813],["Diablo - Remix","Sticky M.A.",16217074],["Ending (Mágico)","Sticky M.A.",10561159],["Tus Ojos","Sticky M.A.",10237457],["Solo","Sticky M.A.",5807109],["Guts & Griffith (Feat. Rojuu)","Sticky M.A.",7817322],["Tom Ford","Sticky M.A.",5111744],["Bajo la Lluvia","Sticky M.A.",6437077],["Shooters","Sticky M.A.",6367559],["Demasiadas Mujeres","C. Tangana",556628259],["Tú Me Dejaste De Querer","C. Tangana",541839897],["Ingobernable","C. Tangana",252161433],["Nunca Estoy","C. Tangana",205476085],["Párteme La Cara","C. Tangana",156062531],["Llorando en la Limo","C. Tangana",156273198],["Cuando Me Miras","C. Tangana",47812029],["Pa Que Brille","C. Tangana",23457485],["Intoxicao","C. Tangana",27953743],["34 Amor y Mafia","JC Reyes",185898868],["FARDOS","JC Reyes",126797155],["REMEDIO","JC Reyes",115997557],["FLIPA","JC Reyes",113035101],["NINFO","JC Reyes",128374475],["A 300","JC Reyes",126311483],["STAR","JC Reyes",63879720],["DESEO","JC Reyes",49323567],["CELOSA","JC Reyes",69257220],["Cómplices","JC Reyes",39184480],["goosebumps","Travis Scott",3290029893],["SICKO MODE","Travis Scott",2721962481],["FE!N","Travis Scott",1723178166],["HIGHEST IN THE ROOM","Travis Scott",2396019794],["BUTTERFLY EFFECT","Travis Scott",2008319091],["CAN'T SAY","Travis Scott",926550798],["ASTROTHUNDER","Travis Scott",610418316],["STARGAZING","Travis Scott",911082685],["YOSEMITE","Travis Scott",854428934],["5% TINT","Travis Scott",704099396],["God's Plan","Drake",3253788212],["Marvins Room","Drake",869571714],["Fair Trade","Drake",1208430193],["Chicago Freestyle","Drake",1045306881],["Girls Want Girls","Drake",672596154],["Knife Talk","Drake",946318736],["Way 2 Sexy","Drake",699817074],["Toosie Slide","Drake",1256771916],["Cicatrices","Natos y Waor",130179663],["Sudores fríos","Natos y Waor",70355496],["Bicho raro","Natos y Waor",46830169],["Dispuestos a morir","Natos y Waor",72802571],["Piratas","Natos y Waor",49171162],["Más Alcohol","Natos y Waor",29827526],["Carretera","Natos y Waor",39063525],["Caminaré","Natos y Waor",33155993],["Nosotros","Natos y Waor",31089559],["A la tumba","Natos y Waor",27579108]];
+function fmt(n){if(n>=1e6)return String(Math.round(n/1e6)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" M";if(n>=1e3)return Math.round(n/1e3)+" mil";return String(n);}
+function rnd4(){return POOL4[Math.floor(Math.random()*POOL4.length)];}
+function sig4(a){var b,n=0;do{b=rnd4();n++;}while((b===a||b[2]===a[2]||(b[0]===a[0]&&b[1]===a[1]))&&n<200);return b;}
+function g4start(){var a=rnd4();g4={a:a,b:sig4(a),racha:0,mejor:+(leer('pu-g4-mejor')||0),fin:false,msg:''};g4draw();}
+function g4card(t,mostrar,etq){
+  return'<div class="duel"><span class="av" data-n="'+esc(t[1])+'" style="background:'+colorDe(t[1])+'">'+esc(iniciales(t[1]))+'</span><div class="dt"><b>'+esc(t[0])+'</b><br><span>'+esc(t[1])+'</span></div><div class="pop">'+(mostrar?'≈'+fmt(t[2]):'?')+'<small>'+etq+'</small></div></div>';
+}
+function g4draw(){
+  var html='<p class="info">Racha: '+g4.racha+' · Mejor: '+g4.mejor+'</p>'+g4card(g4.a,true,'reproducciones')+'<p class="vs">¿Y esta es…?</p>'+g4card(g4.b,g4.fin,'reproducciones');
+  if(!g4.fin)html+='<div class="acc"><button class="g4b" data-r="mas">Más popular</button><button class="g4b" data-r="menos">Menos popular</button></div><p class="info">'+esc(g4.msg)+'</p>';
+  else html+='<p class="info">'+esc(g4.msg)+'</p><div class="acc"><button id="g4nx">Jugar otra vez</button><button class="sec" id="g4sh">Copiar resultado</button></div><pre id="g4out" hidden></pre>';
+  html+='<p class="hint">Reproducciones totales aproximadas en Spotify (M = millones). Datos públicos de kworb.net, diciembre de 2026.</p>';
+  $('#g4body').innerHTML=html;
+  cargarFotos($('#g4body'));
+  [].forEach.call(document.querySelectorAll('.g4b'),function(b){b.onclick=function(){g4try(b.getAttribute('data-r'))};});
+  if(g4.fin){$('#g4nx').onclick=g4start;$('#g4sh').onclick=function(){copiar('FlowRoom Popularidad: racha de '+g4.racha,$('#g4body').querySelector('.info:last-of-type'),$('#g4out'));};}
+}
+function g4try(r){
+  var ok=r==='mas'?g4.b[2]>g4.a[2]:g4.b[2]<g4.a[2];
+  if(ok){
+    g4.racha++;if(g4.racha>g4.mejor){g4.mejor=g4.racha;guardar('pu-g4-mejor',g4.mejor);}
+    g4.msg='¡Bien! "'+g4.b[0]+'" tiene ≈'+fmt(g4.b[2])+' reproducciones.';g4.a=g4.b;g4.b=sig4(g4.a);
+  }else{
+    g4.fin=true;g4.msg='Fallaste: "'+g4.b[0]+'" tiene ≈'+fmt(g4.b[2])+' reproducciones. Racha final: '+g4.racha+'.';setTimeout(function(){FR.fin('g4',false,false,g4.msg)},350);
+  }
+  g4draw();
+}
+
+j2.start(true);g3start(true);j5.start(true);g4start();
+FR.reg('g2',{daily:function(){j2.start(true)},free:function(){j2.start(false)}});
+FR.reg('g3',{daily:function(){g3start(true)},free:function(){g3start(false)}});
+FR.reg('g4',{daily:g4start,free:g4start});
+FR.reg('g5',{daily:function(){j5.start(true)},free:function(){j5.start(false)}});
+})();
+</script>
+<script src="config.js"></script>
+<script src="comun.js"></script>
+</body>
+</html>
