@@ -65,6 +65,10 @@ footer{margin-top:2rem;font-size:.85rem;color:var(--dim)}
 .hint{margin:.3rem 0;color:var(--muted)}
 .fails{margin:.6rem 0;padding:0;list-style:none;color:#ff8da1;font-weight:700}
 .dis{margin:.6rem 0;color:var(--muted)}
+.pistas{margin:.6rem 0;padding:.7rem .9rem;border:1.5px dashed var(--line);border-radius:14px;background:#ffffff08}
+.pistas h4{margin:0 0 .35rem;font:900 .85rem Inter,system-ui,sans-serif;color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+.pistas ul{margin:0;padding-left:1.1rem}.pistas li{margin:.15rem 0}
+.pistas .nueva{animation:in .35s ease both;color:var(--ink);font-weight:700}
 .arts{display:grid;gap:.4rem;margin:.6rem 0}
 .art{display:flex;align-items:center;gap:.7rem;padding:.4rem .6rem;border:2px solid var(--ink);border-radius:8px;background:var(--card)}
 .av{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:900 1.1rem Inter,system-ui,sans-serif}
@@ -168,6 +172,7 @@ footer{border-top:1px solid var(--line);padding-top:1rem}
 <h2>Artista del día</h2>
 <p class="how">Adivina el nombre del artista. Verde: la letra está en su sitio. Amarillo: está, pero en otro sitio. Gris: no está. Cuenta solo las letras, sin espacios ni puntos.</p>
 <div id="board" aria-live="polite"></div>
+<div id="pistas1"></div>
 <p id="st"></p>
 <div id="kb"></div>
 <div class="acc" id="acc"></div>
@@ -297,6 +302,33 @@ var L=ARTISTAS.length,MAX=6,keys=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
 var $=function(s){return document.querySelector(s)};
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'')}
 var secret,sec,N,rows,cur,daily,dayKey,dayNum;
+function alnum(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h;}
+var PAIS1={"badbunny":"Puerto Rico","eladiocarrion":"Puerto Rico","myketowers":"Puerto Rico","mora":"Puerto Rico","alvarodiaz":"Puerto Rico","jhayco":"Puerto Rico","rauwalejandro":"Puerto Rico","anuelaa":"Puerto Rico","tainy":"Puerto Rico","arcangel":"Puerto Rico","ozuna":"Puerto Rico","bryantmyers":"Puerto Rico","brytiago":"Puerto Rico","yandel":"Puerto Rico","daddyyankee":"Puerto Rico","jonz":"Puerto Rico","niogarcia":"Puerto Rico","planb":"Puerto Rico","alexrose":"Puerto Rico","sech":"Panamá","feid":"Colombia","jbalvin":"Colombia","quevedo":"España","ctangana":"España","natosywaor":"España","delaossa":"España","dellafuente":"España","extremoduro":"España","melendi":"España","morad":"España","nikone":"España","hoke":"España","saiko":"España","cruzzi":"España","relsb":"España","benyjr":"España","fernandocosta":"España","lucho rk":"España","luchork":"España","ayaxyprok":"España","sogeculebra":"España","yungbeef":"España","kiddkeo":"España","duki":"Argentina","trueno":"Argentina","bizarrap":"Argentina","paulolondra":"Argentina","travisscott":"Estados Unidos","kanyewest":"Estados Unidos","xxxtentacion":"Estados Unidos","drake":"Canadá","canserbero":"Venezuela","rvssian":"República Dominicana"};
+function pistas1(){
+  var key=alnum(secret),h=[];
+  if(PAIS1[key])h.push('Es de <b>'+PAIS1[key]+'</b>.');
+  var pal=secret.split(/\s+/).filter(function(w){return alnum(w)}).length;
+  h.push('Su nombre artístico tiene <b>'+pal+(pal===1?' palabra':' palabras')+'</b>.');
+  var cs=[],als=[],songs=[],k;
+  if(typeof TOP10!=='undefined'){for(k in TOP10)if(alnum(k)===key)songs=TOP10[k];}
+  if(typeof ORDEN!=='undefined'){ORDEN.forEach(function(o){if(alnum(o.artista)===key){als.push(o);o.canciones.forEach(function(c){c[1].forEach(function(x){if(cs.indexOf(x)<0&&alnum(x)!==key)cs.push(x);});});}});}
+  if(songs.length>6)h.push('Una de sus canciones: <b>'+esc(songs[7][0])+'</b>.');
+  if(cs.length)h.push('Ha colaborado con <b>'+esc(cs[hash(secret)%cs.length>=0?Math.abs(hash(secret))%cs.length:0])+'</b>.');
+  if(als.length)h.push('Tiene un álbum llamado <b>'+esc(als[Math.abs(hash(secret+'a'))%als.length].titulo)+'</b>.');
+  if(songs.length>2)h.push('Una de sus canciones más conocidas: <b>'+esc(songs[1][0])+'</b>.');
+  h.push('Empieza por la letra <b>'+sec.charAt(0)+'</b>.');
+  h.push('Termina en la letra <b>'+sec.charAt(sec.length-1)+'</b>.');
+  return h;
+}
+function drawPistas1(){
+  var el=$('#pistas1');if(!el)return;
+  var win=rows.indexOf(sec)>-1,n=win?0:rows.length,h=pistas1().slice(0,n);
+  if(!h.length){el.innerHTML=rows.length||win?'':'<p class="dis">Cada fallo te dará una pista sobre el artista.</p>';if(!win&&rows.length&&!h.length)el.innerHTML='';return;}
+  el.innerHTML='<div class="pistas"><h4>Pistas</h4><ul>'+h.map(function(x,i){return'<li'+(i===h.length-1?' class="nueva"':'')+'>'+x+'</li>'}).join('')+'</ul></div>';
+}
+
 function evalu(g){
   var r=[],cnt={},i;
   for(i=0;i<N;i++){if(g[i]!==sec[i])cnt[sec[i]]=(cnt[sec[i]]||0)+1;}
@@ -337,6 +369,7 @@ function draw(){
     if(ev){for(j=0;j<N;j++){var p=st[g[j]],v=ev[j];if(p!=='ok'&&(v==='ok'||(v==='mid'&&p!=='mid')||!p))st[g[j]]=v;}}
   }
   b.innerHTML=html;
+  drawPistas1();
   var kb='';
   keys.forEach(function(rw,ri){
     kb+='<div class="kr">';
@@ -457,6 +490,10 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;r
 
 
 /* ===== JUEGO DE HUECOS (álbum por posición y top 10) ===== */
+function pista(t,k){
+  var c=t.replace(/\s*[\(\[].*?[\)\]]/g,''),n=0;
+  return c.replace(/\S/g,function(ch){return n++<k?ch:'•';});
+}
 function huecos(o){
   var st={},box=$(o.body);
   function count(){return Object.keys(st.found).length;}
@@ -474,12 +511,12 @@ function huecos(o){
       var extra=o.extra?o.extra(st.p,i):'';
       if(st.found[i])html+='<li class="ok"><b>'+(i+1)+'</b><span>'+esc(t)+extra+'</span></li>';
       else if(fin)html+='<li class="miss"><b>'+(i+1)+'</b><span>'+esc(t)+extra+'</span></li>';
-      else html+='<li><b>'+(i+1)+'</b><span class="pt">'+esc(t.replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/\S/g,'•'))+'</span></li>';
+      else html+='<li><b>'+(i+1)+'</b><span class="pt">'+esc(pista(t,Math.min(4,st.fallos)))+'</span></li>';
     });
     html+='</ul>';
     if(!fin){
       html+='<div class="ent"><input type="text" autocomplete="off" aria-label="Nombre de la canción" placeholder="Escribe una canción"><button type="button" class="probar">Probar</button></div>';
-      html+='<p class="info msg">'+esc(st.msg||'')+'</p><p class="hint">Aciertos: '+count()+'/'+n+' · Fallos: '+st.fallos+'/'+o.maxF+'</p>';
+      html+='<p class="info msg">'+esc(st.msg||'')+'</p>'+(st.fallos?'<p class="hint">💡 Pista: ves las '+Math.min(4,st.fallos)+' primeras letras de cada canción que falta.</p>':'<p class="hint">💡 Cada fallo te enseña una letra más del principio de las canciones que faltan (hasta 4).</p>')+'<p class="hint">Aciertos: '+count()+'/'+n+' · Fallos: '+st.fallos+'/'+o.maxF+'</p>';
       html+='<div class="acc"><button class="sec rend">Rendirme</button></div>';
     }else{
       var win=count()===n;
@@ -596,12 +633,16 @@ function g3save(){if(g3.daily)guardar(g3.key,{idx:g3.idx,fails:g3.fails,won:g3.w
 function g3draw(){
   var a=g3.al,f=g3.fails.length,over=g3over(),total=g3.colabs.length;
   var vis=over?total:Math.min(total,f),html='';
-  if(!over&&vis===0)html+='<p class="dis">Todavía no hay pistas. Haz tu primer intento: cada fallo revela un invitado del álbum.</p>';
+  if(!over&&vis===0)html+='<p class="dis">Todavía no hay pistas. Haz tu primer intento: cada fallo revela un invitado del álbum y una pista nueva (año, canciones, inicial…).</p>';
   html+='<div class="arts">'+g3.colabs.slice(0,vis).map(function(n){
     return'<div class="art"><span class="av" data-n="'+esc(n)+'">'+esc(iniciales(n))+'</span><b>'+esc(n)+'</b></div>';
   }).join('')+'</div>';
   if(!over&&vis>0&&vis<total)html+='<p class="hint">Quedan '+(total-vis)+' invitados por descubrir.</p>';
   if(over)html+='<p class="hint">'+esc(a.a)+' · '+a.y+'</p>';
+  else if(f>0){
+    var ph=['Se publicó en <b>'+esc(a.y)+'</b>.','Tiene <b>'+a.n+'</b> canciones.','El título empieza por <b>'+esc(a.t.charAt(0).toUpperCase())+'</b>.','El artista empieza por <b>'+esc(a.a.charAt(0).toUpperCase())+'</b>.'].slice(0,Math.min(4,f));
+    html+='<div class="pistas"><h4>Pistas</h4><ul>'+ph.map(function(x,i){return'<li'+(i===ph.length-1?' class="nueva"':'')+'>'+x+'</li>'}).join('')+'</ul></div>';
+  }
   if(g3.fails.length)html+='<ul class="fails">'+g3.fails.map(function(x){return'<li>✗ '+esc(x)+'</li>'}).join('')+'</ul>';
   if(!over){
     html+='<div class="ent" id="g3f"><input id="g3in" list="g3dl" type="text" autocomplete="off" aria-label="Nombre del álbum" placeholder="Nombre del álbum"><button type="button" id="g3go">Probar</button></div>';
@@ -656,6 +697,7 @@ function g4try(r){
   g4draw();
 }
 
+window.ORDEN=ORDEN;window.TOP10=TOP10;
 j2.start(true);g3start(true);j5.start(true);g4start();
 FR.reg('g2',{daily:function(){j2.start(true)},free:function(){j2.start(false)}});
 FR.reg('g3',{daily:function(){g3start(true)},free:function(){g3start(false)}});
