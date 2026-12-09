@@ -8,7 +8,7 @@ window.FR_CFG = {
   email:      "ivanmarquezs00@gmail.com",    // correo de contacto (visible en la web)
   direccion:  "",
   nif:        "",
-  dominio:    "ivanmarquez19.github.io/flowroom",                    // sin https://
+  dominio:    "flowroom.online",                    // sin https://
   fecha:      "9 de diciembre de 2026",           // fecha de la última actualización de los textos legales
   adsensePub: ""                                  // cuando AdSense te lo dé: "ca-pub-1234567890123456"
 };
