@@ -9,7 +9,7 @@ function pie(){
   var f=document.querySelector('footer');
   if(!f){f=document.createElement('footer');f.className='pie';(document.querySelector('.wrap')||document.body).appendChild(f);}
   var n=document.createElement('nav');n.setAttribute('aria-label','Información legal');
-  n.innerHTML='<a href="como-se-juega.html">Cómo se juega</a><a href="sobre.html">Sobre FlowRoom</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Cookies</a><a href="#" id="fr-prefs">Preferencias de cookies</a>';
+  n.innerHTML='<a href="como-se-juega.html">Cómo se juega</a><a href="guias.html">Guías</a><a href="artistas.html">Artistas</a><a href="albumes.html">Álbumes</a><a href="sobre.html">Sobre FlowRoom</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Cookies</a><a href="#" id="fr-prefs">Preferencias de cookies</a>';
   f.appendChild(n);
   n.querySelector('#fr-prefs').onclick=function(e){e.preventDefault();banner(true);};
 }
