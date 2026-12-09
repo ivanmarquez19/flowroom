@@ -116,6 +116,20 @@ footer{border-top:1px solid var(--line);padding-top:1rem}
 .hh{font-size:1.6rem}
 .back{background:none;border:0;color:var(--muted);font:700 .9rem Inter,system-ui,sans-serif;padding:.2rem 0 .7rem;cursor:pointer}.back:hover{color:var(--ink)}
 #home{animation:in .35s ease both}
+/* Inicio ancho en pantallas grandes */
+@media(min-width:620px){
+.wrap:has(#home:not([hidden])){max-width:72rem;padding-top:1.6rem}
+#home .hh{font-size:2.2rem}#home .how{font-size:1.1rem}
+.gcs{grid-template-columns:repeat(6,1fr);gap:1.1rem;margin-top:1.4rem}
+.gcs .gc{grid-column:span 2;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1rem;padding:1.6rem 1.5rem;min-height:15rem;border-radius:24px}
+.gcs .gc:nth-child(n+4){grid-column:span 3}
+.gcs .gi{width:4.6rem;height:4.6rem;font-size:2.4rem;border-radius:20px}
+.gcs .gt b{font-size:1.45rem;margin-bottom:.3rem}.gcs .gt small{font-size:1rem;line-height:1.4}
+.gcs .gs{margin-top:auto;text-align:left;font-size:.9rem;align-self:stretch}
+}
+@media(min-width:620px) and (max-width:899px){.gcs{grid-template-columns:repeat(2,1fr)}.gcs .gc,.gcs .gc:nth-child(n+4){grid-column:auto}.gcs .gc:last-child{grid-column:1/-1}}
+#g1,#g2,#g3,#g4,#g5{max-width:34rem;margin-left:auto;margin-right:auto}
+
 #fin{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:#0b0718d9;backdrop-filter:blur(4px)}
 #fin[hidden]{display:none}
 #fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
