@@ -477,7 +477,17 @@ function variantes(t){
   var v={},sp=t.replace(/[\(\[].*?[\)\]]/g,' ');
   v[alnum(t)]=1;v[alnum(sp)]=1;v[alnum(sp.split('|')[0])]=1;v[alnum(sp.split(' - ')[0])]=1;delete v[''];return v;
 }
-function coincide(guess,title){var a=variantes(guess),b=variantes(title);for(var k in a)if(b[k])return true;return false;}
+function coincide(guess,title){
+  var a=variantes(guess),b=variantes(title),k,t;
+  for(k in a)if(b[k])return true;
+  /* En algunos títulos la X sustituye a una letra (p. ej. "Xntxs" = "Antes"): se acepta si todo lo demás coincide */
+  for(k in a)for(t in b){
+    if(k.length!==t.length||t.indexOf('x')<0||k.length<3)continue;
+    var ok=true;for(var i=0;i<t.length;i++){if(t[i]!==k[i]&&t[i]!=='x'){ok=false;break;}}
+    if(ok)return true;
+  }
+  return false;
+}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function diaN(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,9))/864e5);}
 function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
