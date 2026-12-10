@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-5072715443463977">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://flowroom.online/">
 <meta property="og:type" content="website">
@@ -211,13 +213,52 @@ footer{border-top:1px solid var(--line);padding-top:1rem}
 footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.9rem 0 0}
 footer nav a{color:var(--muted);font-size:.88rem}footer nav a:hover{color:var(--ink)}
 @media(min-width:620px){.v3 i{width:3.1em;height:3.1em}}
+
+.mute{margin-left:auto;flex:none;width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid var(--line);background:#ffffff0d;color:var(--ink);font-size:1.15rem;cursor:pointer;display:grid;place-items:center}
+.mute:hover{border-color:var(--blue)}
+.cta2{font:700 1rem Inter,system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:16px;border:1.5px solid var(--line);background:#ffffff0d;color:var(--ink);cursor:pointer;transition:border-color .15s}
+.cta2:hover{border-color:var(--blue)}
+#est{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:#0b0718d9;backdrop-filter:blur(4px);overflow:auto}
+#est[hidden]{display:none}
+#est .fbox{width:min(30rem,100%);text-align:left}
+#estt{font:900 1.5rem/1.1 Inter,system-ui,sans-serif;margin:0 0 .2rem;text-align:center}
+.estn{margin:0 0 1rem;text-align:center;color:var(--muted);font-size:.9rem}
+.egr{display:grid;grid-template-columns:1fr repeat(3,auto);gap:.2rem .9rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--line)}
+.egr:first-child{border-top:0}
+.egr b{font:900 1rem Inter,system-ui,sans-serif}
+.egr small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;text-align:center}
+.egr span{text-align:center;font:900 1.15rem Inter,system-ui,sans-serif}
+.egr .nm{grid-column:1;text-align:left}
+#toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,2rem);opacity:0;z-index:99;background:#211a3d;color:var(--ink);border:1.5px solid var(--blue);border-radius:99px;padding:.7rem 1.2rem;font:700 .92rem Inter,system-ui,sans-serif;box-shadow:0 10px 40px #000a;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Interior de los juegos ===== */
+.wrap:not(:has(#home:not([hidden]))) .top .sub{display:none}
+.wrap:not(:has(#home:not([hidden]))) .logo{width:2.8rem;height:2.8rem}
+.wrap:not(:has(#home:not([hidden]))) h1{font-size:1.9rem}
+.panel>h2{position:relative;font:900 1.6rem/1.1 Inter,system-ui,sans-serif;margin:.3rem 0 .7rem;padding-bottom:.6rem}
+.panel>h2::after{content:"";position:absolute;left:0;bottom:0;width:3.2rem;height:4px;border-radius:4px;background:linear-gradient(90deg,#8f5bff,#ff4fa0)}
+.panel .how{font-size:.95rem}
+.prog{height:.5rem;border-radius:99px;background:#ffffff14;overflow:hidden;margin:.3rem 0 .8rem}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8f5bff,#ff4fa0);transition:width .4s ease}
+.ocultos{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.ocultos i{width:3rem;height:3rem;border-radius:50%;border:2px dashed var(--blue);display:grid;place-items:center;font:900 1.2rem Inter,system-ui,sans-serif;font-style:normal;color:var(--blue);animation:in .35s ease both}
+.dots{display:flex;gap:.4rem;margin:.8rem 0 .2rem}
+.dots i{width:.85rem;height:.85rem;border-radius:50%;background:#ffffff1f}
+.dots i.x{background:#ff4fa0;box-shadow:0 0 12px #ff4fa088}
+#g4body .acc{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+.g4b{font:900 1.05rem Inter,system-ui,sans-serif;padding:1.1rem .6rem;border-radius:16px;border:0;cursor:pointer;color:#fff;transition:transform .15s}
+.g4b:hover{transform:translateY(-2px)}
+.g4b.mas{background:linear-gradient(135deg,#1f9d5a,#2fbf71)}
+.g4b.menos{background:linear-gradient(135deg,#d6347f,#ff4fa0)}
+@media(min-width:900px){.wrap:not(:has(#home:not([hidden]))){max-width:40rem}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top" data-back style="cursor:pointer"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5bff"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="11" y="28" width="6" height="16" rx="3"/><rect x="21" y="18" width="6" height="34" rx="3"/><rect x="31" y="10" width="6" height="44" rx="3"/><rect x="41" y="22" width="6" height="26" rx="3"/><rect x="51" y="30" width="4" height="12" rx="2"/></g></svg><div><h1>Flow<span>Room</span></h1><p class="sub">Juegos diarios de música urbana, rap y pop en español</p></div></header>
+<header class="top" data-back style="cursor:pointer"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5bff"/><stop offset="1" stop-color="#ff4fa0"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><g fill="#fff"><rect x="11" y="28" width="6" height="16" rx="3"/><rect x="21" y="18" width="6" height="34" rx="3"/><rect x="31" y="10" width="6" height="44" rx="3"/><rect x="41" y="22" width="6" height="26" rx="3"/><rect x="51" y="30" width="4" height="12" rx="2"/></g></svg><div><h1>Flow<span>Room</span></h1><p class="sub">Juegos diarios de música urbana, rap y pop en español</p></div><button class="mute" id="mute" type="button" aria-label="Sonido activado" title="Sonido">🔊</button></header>
 
-<section id="home"><div class="hero"><div class="hero-t"><p class="kick">Gratis, sin registro y sin descargas</p><h2 class="hh">Cinco retos de música urbana. <span>Uno nuevo cada día.</span></h2><p class="how">Adivina artistas, álbumes y canciones del rap y el pop en español, y mantén tu racha jugando todos los días.</p><div class="hero-a"><button class="cta" data-g="g1">Jugar al reto de hoy</button><span class="timer">Nuevo reto en <b id="cd">--:--:--</b></span></div></div><div class="eq" id="eq" aria-hidden="true"></div></div><div class="gcs"><button class="gc" data-g="g1"><span class="gv v1" aria-hidden="true"><i class="ok">F</i><i class="mid">E</i><i>I</i><i class="ok">D</i></span><span class="gt"><b>Artista del día</b><small>Adivina el nombre del artista letra a letra</small></span><span class="gs" id="gs-g1"></span></button><button class="gc" data-g="g2"><span class="gv v2" aria-hidden="true"><p class="on"><b>1</b><u></u></p><p><b>2</b><u></u></p><p class="on"><b>3</b><u></u></p></span><span class="gt"><b>Álbum por posición</b><small>Coloca las canciones en su número de pista</small></span><span class="gs" id="gs-g2"></span></button><button class="gc" data-g="g3"><span class="gv v3" aria-hidden="true"><i style="--c:#8f5bff">&nbsp;</i><i style="--c:#ff4fa0">&nbsp;</i><i style="--c:#2fbf71">&nbsp;</i><i class="q">?</i></span><span class="gt"><b>Álbum por colaboraciones</b><small>Descubre el álbum por sus artistas invitados</small></span><span class="gs" id="gs-g3"></span></button><button class="gc" data-g="g4"><span class="gv v4" aria-hidden="true"><p class="up">▲</p><p class="dn">▼</p></span><span class="gt"><b>Más o menos popular</b><small>¿Cuál de las dos canciones suena más?</small></span><span class="gs" id="gs-g4"></span></button><button class="gc" data-g="g5"><span class="gv v5" aria-hidden="true"><p><b>1</b><u style="--w:100%"></u></p><p><b>2</b><u style="--w:82%"></u></p><p><b>3</b><u style="--w:64%"></u></p><p><b>4</b><u style="--w:46%"></u></p></span><span class="gt"><b>Top 10 del artista</b><small>Acierta sus diez canciones más escuchadas</small></span><span class="gs" id="gs-g5"></span></button></div><ul class="stats" id="stats" aria-label="La web en cifras"></ul></section>
+<section id="home"><div class="hero"><div class="hero-t"><p class="kick">Gratis, sin registro y sin descargas</p><h2 class="hh">Cinco retos de música urbana. <span>Uno nuevo cada día.</span></h2><p class="how">Adivina artistas, álbumes y canciones del rap y el pop en español, y mantén tu racha jugando todos los días.</p><div class="hero-a"><button class="cta" data-g="g1">Jugar al reto de hoy</button><button class="cta2" data-est>📊 Mis estadísticas</button><span class="timer">Nuevo reto en <b id="cd">--:--:--</b></span></div></div><div class="eq" id="eq" aria-hidden="true"></div></div><div class="gcs"><button class="gc" data-g="g1"><span class="gv v1" aria-hidden="true"><i class="ok">F</i><i class="mid">E</i><i>I</i><i class="ok">D</i></span><span class="gt"><b>Artista del día</b><small>Adivina el nombre del artista letra a letra</small></span><span class="gs" id="gs-g1"></span></button><button class="gc" data-g="g2"><span class="gv v2" aria-hidden="true"><p class="on"><b>1</b><u></u></p><p><b>2</b><u></u></p><p class="on"><b>3</b><u></u></p></span><span class="gt"><b>Álbum por posición</b><small>Coloca las canciones en su número de pista</small></span><span class="gs" id="gs-g2"></span></button><button class="gc" data-g="g3"><span class="gv v3" aria-hidden="true"><i style="--c:#8f5bff">&nbsp;</i><i style="--c:#ff4fa0">&nbsp;</i><i style="--c:#2fbf71">&nbsp;</i><i class="q">?</i></span><span class="gt"><b>Álbum por colaboraciones</b><small>Descubre el álbum por sus artistas invitados</small></span><span class="gs" id="gs-g3"></span></button><button class="gc" data-g="g4"><span class="gv v4" aria-hidden="true"><p class="up">▲</p><p class="dn">▼</p></span><span class="gt"><b>Más o menos popular</b><small>¿Cuál de las dos canciones suena más?</small></span><span class="gs" id="gs-g4"></span></button><button class="gc" data-g="g5"><span class="gv v5" aria-hidden="true"><p><b>1</b><u style="--w:100%"></u></p><p><b>2</b><u style="--w:82%"></u></p><p><b>3</b><u style="--w:64%"></u></p><p><b>4</b><u style="--w:46%"></u></p></span><span class="gt"><b>Top 10 del artista</b><small>Acierta sus diez canciones más escuchadas</small></span><span class="gs" id="gs-g5"></span></button></div></section>
 
 
 <section class="panel" id="g1" hidden><div class="ptop"><button class="back" data-back>← Menú</button><span class="modo"></span><button class="otro" data-otro>🔀 Jugar otro</button></div>
@@ -255,11 +296,13 @@ footer nav a{color:var(--muted);font-size:.88rem}footer nav a:hover{color:var(--
 <div id="g5body"></div>
 </section>
 
+<div id="est" hidden role="dialog" aria-modal="true" aria-labelledby="estt"><div class="fbox"><h3 id="estt">Tus estadísticas</h3><p class="estn">Se guardan solo en este navegador.</p><div id="estl"></div><div class="fbtn"><button class="sec" id="estx">Cerrar</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <aside class="ad" aria-label="Publicidad"><!-- Aquí irá el bloque de anuncios de AdSense --></aside>
 <details id="creditos" hidden><summary>Créditos de las fotos</summary><ul id="credl"></ul></details>
 <footer>Juego de fans, sin relación con Spotify ni con ningún artista. Los nombres se usan solo para identificar a los artistas. Las cifras de reproducciones son aproximadas y proceden de datos públicos (kworb.net). Las fotos son de Wikimedia Commons con licencia libre. Tu progreso se guarda solo en tu navegador.</footer>
 </main>
-<div id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="fint"><div id="fx" aria-hidden="true"></div><div class="fbox"><div class="fem" id="fem"></div><h3 id="fint"></h3><p id="fmsg"></p><div class="frac" id="frac"></div><div class="fbtn"><button id="fotro">🔀 Jugar otro</button><button class="sec" id="fmenu">Volver al menú</button><button class="sec" id="fver">Ver el tablero</button></div></div></div>
+<div id="fin" hidden role="dialog" aria-modal="true" aria-labelledby="fint"><div id="fx" aria-hidden="true"></div><div class="fbox"><div class="fem" id="fem"></div><h3 id="fint"></h3><p id="fmsg"></p><div class="frac" id="frac"></div><div class="fbtn"><button id="fshare">📤 Compartir resultado</button><button class="sec" id="fotro">🔀 Jugar otro</button><button class="sec" id="fmenu">Volver al menú</button><button class="sec" id="fver">Ver el tablero</button></div></div></div>
 
 <script>
 window.FR=(function(){
@@ -310,9 +353,51 @@ function lluvia(win){
     fx.appendChild(e);
   }
 }
+
+/* ---- sonido y vibración ---- */
+var AC=null;
+function silencio(){return leer('fr-mute')===1}
+function tono(f,t,d,tipo,vol){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=tipo||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(vol||.12,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d+.02);}catch(e){}}
+function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+function sfx(k){
+  if(silencio())return;
+  if(k==='ok'){tono(660,0,.12);tono(880,.09,.16);vib(25);}
+  else if(k==='no'){tono(220,0,.18,'sawtooth',.07);tono(165,.12,.22,'sawtooth',.07);vib([50,40,50]);}
+  else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tono(f,i*.11,.24)});vib([40,30,40,30,120]);}
+  else if(k==='lose'){[392,330,262,196].forEach(function(f,i){tono(f,i*.14,.3,'triangle')});vib(200);}
+  else if(k==='tap'){tono(520,0,.05,'sine',.06);}
+}
+function pintaMute(){var b=$('#mute');if(!b)return;var m=silencio();b.textContent=m?'🔇':'🔊';b.setAttribute('aria-label',m?'Sonido desactivado':'Sonido activado');}
+/* ---- aviso breve ---- */
+var TT=0;
+function aviso(t){var e=$('#toast');if(!e)return;e.textContent=t;e.className='on';clearTimeout(TT);TT=setTimeout(function(){e.className='';},2600);}
+/* ---- compartir ---- */
+var SH=null;
+function compartir(){
+  if(!SH)return;
+  var t='FlowRoom · '+NOM[SH.g]+(SH.daily&&SH.g!=='g4'?' #'+(dia()+1):'')+'\n'+(SH.win?'✅ ':'❌ ')+SH.r+(SH.racha>1?' · 🔥 '+SH.racha+' días':'')+(SH.grid?'\n'+SH.grid:'')+'\n¿Puedes mejorarlo? https://flowroom.online';
+  if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
+  try{navigator.clipboard.writeText(t).then(function(){aviso('Copiado. Pégalo donde quieras');},function(){aviso('No se ha podido copiar');});}catch(e){aviso('No se ha podido copiar');}
+}
+/* ---- estadísticas ---- */
+function estad(){
+  var d=dia(),h='';
+  Object.keys(NOM).forEach(function(g){
+    var s=leer('fr-s-'+g)||{p:0,w:0},r=rec(g),act=(r.last===d||r.last===d-1)?r.n:0;
+    if(g==='g4'){
+      h+='<div class="egr"><b class="nm">'+NOM[g]+'</b><span>'+(s.p||0)+'<small>partidas</small></span><span>'+(+(leer('pu-g4-mejor')||0))+'<small>mejor racha</small></span><span></span></div>';
+    }else{
+      var pc=s.p?Math.round(100*s.w/s.p)+'%':'-';
+      h+='<div class="egr"><b class="nm">'+NOM[g]+'</b><span>'+(s.p||0)+'<small>partidas</small></span><span>'+pc+'<small>aciertos</small></span><span>🔥 '+act+' <small>racha (mejor '+(r.best||0)+')</small></span></div>';
+    }
+  });
+  $('#estl').innerHTML=h;$('#est').hidden=false;
+}
 var ACT='';
-function fin(g,win,daily,txt){ACT=g;
+function fin(g,win,daily,txt,sh){ACT=g;
   var r=rec(g),d=dia(),antes=r.last===d-1||r.last===d?r.n:0,racha=0,perdida=0;
+  var nuevo=(g==='g4')||!daily||r.last!==d;
+  if(nuevo){var es=leer('fr-s-'+g)||{p:0,w:0};es.p++;if(win)es.w++;guardar('fr-s-'+g,es);}
   if(daily&&g!=='g4'&&r.last!==d){
     if(win){r.n=(r.last===d-1?r.n:0)+1;}else{perdida=antes;r.n=0;}
     r.last=d;r.res=win?'w':'l';r.best=Math.max(r.best||0,r.n);guardar('fr-r-'+g,r);racha=r.n;
@@ -329,7 +414,9 @@ function fin(g,win,daily,txt){ACT=g;
     else ra='<span class="streak off">Mañana puedes empezar una racha nueva</span>';
   }else ra='<span class="streak off">Partida libre: no cuenta para la racha</span>';
   $('#frac').innerHTML=ra;
+  SH={g:g,win:win,daily:daily,racha:racha,r:(sh&&sh.r)||'',grid:(sh&&sh.grid)||''};
   lluvia(win);$('#fin').hidden=false;
+  setTimeout(function(){sfx(win?'win':'lose')},300);
   setTimeout(function(){try{$('#fmenu').focus();}catch(e){}},50);
 }
 document.addEventListener('click',function(e){
@@ -338,13 +425,18 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-back'))ir('',true);else ir(t.getAttribute('data-g'),true);
 });
 document.addEventListener('DOMContentLoaded',function(){
+  pintaMute();
+  var mb=$('#mute');if(mb)mb.addEventListener('click',function(e){e.stopPropagation();guardar('fr-mute',silencio()?0:1);pintaMute();if(!silencio())sfx('ok');});
+  var eb=$('[data-est]');if(eb)eb.onclick=estad;
+  $('#estx').onclick=function(){$('#est').hidden=true};
+  $('#fshare').onclick=compartir;
   $('#fmenu').onclick=function(){ir('',true)};$('#fotro').onclick=function(){$('#fin').hidden=true;if(ACT&&ACT!=='g4')arrancar(ACT,false);else if(ACT==='g4'&&REG.g4)REG.g4.free();};
   $('#fver').onclick=function(){$('#fin').hidden=true};
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#fin').hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('#fin').hidden=true;$('#est').hidden=true;}});
   window.addEventListener('popstate',function(){var g=(location.hash||'').slice(1);mostrar(/^g[1-5]$/.test(g)?g:'');});
   var g0=(location.hash||'').slice(1);mostrar(/^g[1-5]$/.test(g0)?g0:'');
 });
-return{fin:fin,menu:menu,reg:function(g,o){REG[g]=o;},arrancar:arrancar};
+return{fin:fin,menu:menu,sfx:sfx,reg:function(g,o){REG[g]=o;},arrancar:arrancar};
 })();
 </script>
 <script>
@@ -439,6 +531,10 @@ function draw(){
     $('#sh').onclick=share;$('#nx').onclick=function(){start(false)};
   }else{s.textContent=daily?'Artista del día. Tienes '+(MAX-rows.length)+' intentos.':'Modo libre. Tienes '+(MAX-rows.length)+' intentos.';}
 }
+function shareInfo1(){
+  var map={ok:'🟩',mid:'🟨',no:'⬛'},win=rows.indexOf(sec)>-1;
+  return{r:(win?rows.length:'X')+'/'+MAX,grid:rows.map(function(g){return evalu(g).map(function(x){return map[x]}).join('')}).join('\n')};
+}
 function share(){
   var map={ok:'🟩',mid:'🟨',no:'⬛'},win=rows.indexOf(sec)>-1;
   var t='FlowRoom'+(daily?' #'+dayNum:'')+' '+(win?rows.length:'X')+'/'+MAX+'\n'+rows.map(function(g){return evalu(g).map(function(x){return map[x]}).join('')}).join('\n');
@@ -450,7 +546,7 @@ function press(k){
   if(over())return;
   if(k==='Enter'){
     if(cur.length!==N){$('#st').textContent='Faltan letras: el nombre tiene '+N+'.';return;}
-    rows.push(cur);cur='';save();draw();if(over())FR.fin('g1',rows.indexOf(sec)>-1,daily,rows.indexOf(sec)>-1?'Era '+secret+' ('+rows.length+'/'+MAX+')':'Era '+secret+'.');
+    FR.sfx('tap');rows.push(cur);cur='';save();draw();if(over())FR.fin('g1',rows.indexOf(sec)>-1,daily,rows.indexOf(sec)>-1?'Era '+secret+' ('+rows.length+'/'+MAX+')':'Era '+secret+'.',shareInfo1());
   }else if(k==='Backspace'){cur=cur.slice(0,-1);draw();}
   else{var l=norm(k);if(l.length===1&&cur.length<N){cur+=l;draw();}}
 }
@@ -568,7 +664,7 @@ function huecos(o){
     draw();
   }
   function draw(){
-    var n=st.p.items.length,fin=over(),html='<p class="info">'+esc(st.p.head)+'</p><ul class="slots">';
+    var n=st.p.items.length,fin=over(),html='<p class="info">'+esc(st.p.head)+'</p><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*count()/n)+'%"></i></div><ul class="slots">';
     st.p.items.forEach(function(t,i){
       var extra=o.extra?o.extra(st.p,i):'';
       if(st.found[i])html+='<li class="ok"><b>'+(i+1)+'</b><span>'+esc(t)+extra+'</span></li>';
@@ -603,12 +699,12 @@ function huecos(o){
     if(!alnum(txt))return;
     var hit=-1;
     st.p.items.forEach(function(t,i){if(hit<0&&coincide(txt,t))hit=i;});
-    if(hit>=0&&st.found[hit])st.msg='Esa ya la tenías.';
-    else if(hit>=0){st.found[hit]=1;st.msg='¡Correcto! Es la número '+(hit+1)+'.';}
-    else{st.fallos++;st.msg='Esa no está.';}
+    if(hit>=0&&st.found[hit]){st.msg='Esa ya la tenías.';FR.sfx('tap');}
+    else if(hit>=0){st.found[hit]=1;st.msg='¡Correcto! Es la número '+(hit+1)+'.';FR.sfx('ok');}
+    else{st.fallos++;st.msg='Esa no está.';FR.sfx('no');}
     save();draw();if(over())fin2();
   }
-  function fin2(){var n=st.p.items.length,w=count()===n;FR.fin(o.body.slice(1,3),w,st.daily,w?'Completo con '+st.fallos+' fallos.':'Has acertado '+count()+' de '+n+'.');}
+  function fin2(){var n=st.p.items.length,w=count()===n;FR.fin(o.body.slice(1,3),w,st.daily,w?'Completo con '+st.fallos+' fallos.':'Has acertado '+count()+' de '+n+'.',{r:count()+'/'+n+' aciertos, '+st.fallos+' fallos'});}
   return{start:start};
 }
 
@@ -695,11 +791,13 @@ function g3save(){if(g3.daily)guardar(g3.key,{idx:g3.idx,fails:g3.fails,won:g3.w
 function g3draw(){
   var a=g3.al,f=g3.fails.length,over=g3over(),total=g3.colabs.length;
   var vis=over?total:Math.min(total,f),html='';
-  if(!over&&vis===0)html+='<p class="dis">Todavía no hay pistas. Haz tu primer intento: cada fallo revela un invitado del álbum y una pista nueva (año, canciones, inicial…).</p>';
   html+='<div class="arts">'+g3.colabs.slice(0,vis).map(function(n){
     return'<div class="art"><span class="av" data-n="'+esc(n)+'">'+esc(iniciales(n))+'</span><b>'+esc(n)+'</b></div>';
   }).join('')+'</div>';
-  if(!over&&vis>0&&vis<total)html+='<p class="hint">Quedan '+(total-vis)+' invitados por descubrir.</p>';
+  if(!over&&vis<total){
+    var oc='';for(var q=0;q<total-vis;q++)oc+='<i>?</i>';
+    html+='<div class="ocultos" aria-hidden="true">'+oc+'</div><p class="hint">'+(vis===0?'Haz tu primer intento: cada fallo revela un invitado y una pista nueva.':'Quedan '+(total-vis)+' invitados por descubrir.')+'</p>';
+  }
   if(over)html+='<p class="hint">'+esc(a.a)+' · '+a.y+'</p>';
   else if(f>0){
     var ph=['Se publicó en <b>'+esc(a.y)+'</b>.','Tiene <b>'+a.n+'</b> canciones.','El título empieza por <b>'+esc(a.t.charAt(0).toUpperCase())+'</b>.','El artista empieza por <b>'+esc(a.a.charAt(0).toUpperCase())+'</b>.'].slice(0,Math.min(4,f));
@@ -709,7 +807,8 @@ function g3draw(){
   if(!over){
     html+='<div class="ent" id="g3f"><input id="g3in" list="g3dl" type="text" autocomplete="off" aria-label="Nombre del álbum" placeholder="Nombre del álbum"><button type="button" id="g3go">Probar</button></div>';
     html+='<datalist id="g3dl">'+TITULOS.map(function(x){return'<option value="'+esc(x)+'">'}).join('')+'</datalist>';
-    html+='<p id="g3st" class="info">Intentos: '+f+'/'+MAXF3+'</p>';
+    var dt='';for(var q2=0;q2<MAXF3;q2++)dt+='<i'+(q2<f?' class="x"':'')+'></i>';
+    html+='<div class="dots" aria-hidden="true">'+dt+'</div><p id="g3st" class="info">Intentos: '+f+'/'+MAXF3+'</p>';
   }else{
     html+='<p class="info">'+(g3.won?'¡Acertaste! Era '+esc(a.t)+'.':'Esta vez no. Era '+esc(a.t)+' de '+esc(a.a)+'.')+'</p>';
     html+='<div class="acc"><button id="g3sh">Copiar resultado</button><button class="sec" id="g3nx">Otro álbum</button></div><pre id="g3out" hidden></pre>';
@@ -724,8 +823,8 @@ function g3draw(){
 }
 function g3try(txt){
   if(!alnum(txt))return;
-  if(coincide(txt,g3.al.t))g3.won=true;else g3.fails.push(txt.trim());
-  g3save();g3draw();if(g3over())FR.fin('g3',g3.won,g3.daily,g3.won?'Era '+g3.al.t+'.':'Era '+g3.al.t+' de '+g3.al.a+'.');
+  if(coincide(txt,g3.al.t)){g3.won=true;FR.sfx('ok');}else{g3.fails.push(txt.trim());FR.sfx('no');}
+  g3save();g3draw();if(g3over())FR.fin('g3',g3.won,g3.daily,g3.won?'Era '+g3.al.t+'.':'Era '+g3.al.t+' de '+g3.al.a+'.',{r:g3.won?'adivinado con '+g3.fails.length+' fallos':'no adivinado'});
 }
 
 /* ===== JUEGO 4: MÁS O MENOS POPULAR ===== */
@@ -740,7 +839,7 @@ function g4card(t,mostrar,etq){
 }
 function g4draw(){
   var html='<p class="info">Racha: '+g4.racha+' · Mejor: '+g4.mejor+'</p>'+g4card(g4.a,true,'reproducciones')+'<p class="vs">¿Y esta es…?</p>'+g4card(g4.b,g4.fin,'reproducciones');
-  if(!g4.fin)html+='<div class="acc"><button class="g4b" data-r="mas">Más popular</button><button class="g4b" data-r="menos">Menos popular</button></div><p class="info">'+esc(g4.msg)+'</p>';
+  if(!g4.fin)html+='<div class="acc"><button class="g4b mas" data-r="mas">▲ Más popular</button><button class="g4b menos" data-r="menos">▼ Menos popular</button></div><p class="info">'+esc(g4.msg)+'</p>';
   else html+='<p class="info">'+esc(g4.msg)+'</p><div class="acc"><button id="g4nx">Jugar otra vez</button><button class="sec" id="g4sh">Copiar resultado</button></div><pre id="g4out" hidden></pre>';
   html+='<p class="hint">Reproducciones totales aproximadas en Spotify (M = millones). Datos públicos de kworb.net, diciembre de 2026.</p>';
   $('#g4body').innerHTML=html;
@@ -751,10 +850,10 @@ function g4draw(){
 function g4try(r){
   var ok=r==='mas'?g4.b[2]>g4.a[2]:g4.b[2]<g4.a[2];
   if(ok){
-    g4.racha++;if(g4.racha>g4.mejor){g4.mejor=g4.racha;guardar('pu-g4-mejor',g4.mejor);}
+    FR.sfx('ok');g4.racha++;if(g4.racha>g4.mejor){g4.mejor=g4.racha;guardar('pu-g4-mejor',g4.mejor);}
     g4.msg='¡Bien! "'+g4.b[0]+'" tiene ≈'+fmt(g4.b[2])+' reproducciones.';g4.a=g4.b;g4.b=sig4(g4.a);
   }else{
-    g4.fin=true;g4.msg='Fallaste: "'+g4.b[0]+'" tiene ≈'+fmt(g4.b[2])+' reproducciones. Racha final: '+g4.racha+'.';setTimeout(function(){FR.fin('g4',false,false,g4.msg)},350);
+    FR.sfx('no');g4.fin=true;g4.msg='Fallaste: "'+g4.b[0]+'" tiene ≈'+fmt(g4.b[2])+' reproducciones. Racha final: '+g4.racha+'.';setTimeout(function(){FR.fin('g4',false,false,g4.msg,{r:'racha de '+g4.racha})},350);
   }
   g4draw();
 }
@@ -771,17 +870,6 @@ j2.start(true);g3start(true);j5.start(true);g4start();
     cd.textContent=p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60);
   }
   tick();setInterval(tick,1000);
-  var st=document.getElementById('stats');
-  if(st&&window.ORDEN){
-    var al=function(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')},set={},k,n=0;
-    ORDEN.forEach(function(o){set[al(o.artista)]=1;n+=o.canciones.length});
-    for(k in TOP10)set[al(k)]=1;
-    (window.FR_ARTISTAS||[]).forEach(function(x){set[al(x)]=1});
-    if(window.POOL4)POOL4.forEach(function(p){set[al(p[1])]=1});
-    var art=Object.keys(set).length;
-    function f(x){return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-    st.innerHTML='<li><b>5</b>juegos</li><li><b>'+f(ORDEN.length)+'</b>álbumes</li><li><b>'+f(n)+'</b>canciones en álbumes</li><li><b>'+f(art)+'</b>artistas</li>';
-  }
 })();
 
 FR.reg('g2',{daily:function(){j2.start(true)},free:function(){j2.start(false)}});

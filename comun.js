@@ -43,6 +43,7 @@ function estadisticas(){
   s.src='https://gc.zgo.at/count.js';
   document.head.appendChild(s);
 }
-function ini(){estadisticas();rellenar();pie();if(!leer())banner(false);else anuncios();}
+function appInstalable(){try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');}catch(e){}}
+function ini(){appInstalable();estadisticas();rellenar();pie();if(!leer())banner(false);else anuncios();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();

@@ -1,0 +1,17 @@
+{
+  "name": "FlowRoom",
+  "short_name": "FlowRoom",
+  "description": "Juegos diarios de música urbana, rap y pop en español",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "es",
+  "background_color": "#151029",
+  "theme_color": "#151029",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

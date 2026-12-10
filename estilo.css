@@ -21,3 +21,17 @@ th{background:#2a2150}
 footer.pie{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--dim)}
 footer.pie nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-bottom:.6rem}
 footer.pie a{color:var(--muted)}
+
+/* ===== Mejoras de diseño ===== */
+article>h1{position:relative;font-size:clamp(1.8rem,6vw,2.5rem);letter-spacing:-.02em;padding-bottom:.7rem;margin-bottom:.8rem}
+article>h1::after{content:"";position:absolute;left:0;bottom:0;width:3.4rem;height:4px;border-radius:4px;background:linear-gradient(90deg,#8f5bff,#ff4fa0)}
+article ol{list-style:none;padding:0;counter-reset:n}
+article ol li{counter-increment:n;display:flex;align-items:baseline;gap:.8rem;padding:.55rem .85rem;margin:.35rem 0;border:1px solid var(--line);border-radius:12px;background:#ffffff08}
+article ol li::before{content:counter(n);flex:none;min-width:1.7rem;font-weight:900;color:var(--blue)}
+article ol li small{color:var(--muted)}
+.chips{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem}
+.chips li{padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:#ffffff08;transition:border-color .15s,transform .15s}
+.chips li:hover{border-color:var(--blue);transform:translateY(-2px)}
+.chips a{display:block;font-weight:700;text-decoration:none}
+.btn{box-shadow:0 10px 30px #8f5bff44;transition:transform .15s}.btn:hover{transform:translateY(-2px)}
+@media(min-width:900px){.wrap{max-width:46rem}}
